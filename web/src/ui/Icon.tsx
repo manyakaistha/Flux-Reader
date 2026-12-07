@@ -46,7 +46,12 @@ const FILLED: Record<string, string> = {
 
 export type IconName = keyof typeof P | keyof typeof FILLED;
 
-export function Icon({ name, size = 22, stroke = 1.8, ...rest }: { name: IconName; size?: number; stroke?: number } & SVGProps<SVGSVGElement>) {
+export function Icon({
+  name,
+  size = 22,
+  stroke = 1.8,
+  ...rest
+}: { name: IconName; size?: number; stroke?: number } & Omit<SVGProps<SVGSVGElement>, 'name' | 'stroke'>) {
   const filled = FILLED[name];
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...rest}>
