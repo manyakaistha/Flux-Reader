@@ -22,7 +22,7 @@ android {
     defaultConfig {
         applicationId "com.anonymous.rsvp_doc_reader_final"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 2000
+        versionCode 2
         versionName "2.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
