@@ -59,7 +59,7 @@ export function TocSheet({
             return (
               <button
                 key={`${idx}-${entry.tokenIndex}`}
-                className={`toc-item pressable ${active ? 'active' : ''}`}
+                className={`toc-item ${active ? 'active' : ''}`}
                 style={{ ['--depth' as string]: depth }}
                 aria-current={active ? 'location' : undefined}
                 data-testid={`toc-item-${idx}`}
@@ -68,7 +68,6 @@ export function TocSheet({
                   onPick(entry.tokenIndex);
                 }}
               >
-                <span className="toc-dot" aria-hidden="true" />
                 <span className="toc-name">{entry.title}</span>
                 <span className="toc-pct">{pct}%</span>
               </button>

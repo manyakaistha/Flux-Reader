@@ -253,21 +253,21 @@ function ReaderLoaded({ doc, startRsvp }: { doc: LoadedDoc; startRsvp?: boolean 
       <div className="reader-view" ref={host} data-testid="doc-view" />
 
       <header className="reader-top glass" aria-hidden={!showChrome} inert={!showChrome || undefined}>
-        <button className="icon-btn" data-testid="back" aria-label="Back to library" onClick={() => navigate({ name: 'library' })}>
-          <Icon name="back" size={22} />
+        <button className="icon-btn sm ghost" data-testid="back" aria-label="Back to library" onClick={() => navigate({ name: 'library' })}>
+          <Icon name="back" size={20} />
         </button>
         <div className="reader-title">
           <strong title={doc.meta.title}>{doc.meta.title}</strong>
           <span>{chapter.title ?? (doc.meta.author || doc.meta.format.toUpperCase())}</span>
         </div>
-        <button className="icon-btn" aria-label="Table of contents" data-testid="toc-open" onClick={() => setTocOpen(true)}>
-          <Icon name="toc" size={22} />
+        <button className="icon-btn sm ghost" aria-label="Table of contents" data-testid="toc-open" onClick={() => setTocOpen(true)}>
+          <Icon name="toc" size={20} />
         </button>
-        <button className="icon-btn" aria-label="Reading settings" data-testid="reader-settings" onClick={() => openSettings(true)}>
-          <Icon name="type" size={22} />
+        <button className="icon-btn sm ghost" aria-label="Reading settings" data-testid="reader-settings" onClick={() => openSettings(true)}>
+          <Icon name="type" size={18} />
         </button>
         <button className="btn btn-primary btn-sm flux-btn" data-testid="rsvp-open" onClick={() => openRsvp()}>
-          <Icon name="bolt" size={16} /> <span>Flux</span>
+          <Icon name="bolt" size={15} /> <span>Flux</span>
         </button>
       </header>
 
