@@ -58,7 +58,9 @@ export function segmentsToTokens(
       const p = pend as Pending | null;
       const hyphenJoin = p && /\p{L}-$/u.test(p.text) && /^\p{Ll}/u.test(str);
       if (hyphenJoin && p) {
-        p.text = p.text.slice(0, -1); // drop the soft line-break hyphen
+        // drop the soft line-break hyphen, unless the continuation is itself a hyphenated
+        // compound ("English-" + "to-German" stays "English-to-German")
+        if (!/^\S*-/.test(str)) p.text = p.text.slice(0, -1);
       } else {
         flush();
       }

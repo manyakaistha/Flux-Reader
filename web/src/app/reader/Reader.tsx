@@ -106,7 +106,13 @@ function ReaderLoaded({ doc, startRsvp }: { doc: LoadedDoc; startRsvp?: boolean 
     }).then(async (h) => {
       if (disposed) return h.destroy();
       view.current = h;
-      (window as any).__flux = { selectedText: () => view.current?.selectedText() ?? '' };
+      // Test/debug hook (Playwright sweeps positions through the whole document).
+      (window as any).__flux = {
+        selectedText: () => view.current?.selectedText() ?? '',
+        count: tokens.length,
+        token: (i: number) => tokens[i],
+        seek: (i: number) => player.current?.seek(i),
+      };
       const t = tokens[posRef.current];
       if (t) await h.goTo(t.a, false);
       setReady(true);

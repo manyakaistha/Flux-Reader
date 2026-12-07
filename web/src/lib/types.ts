@@ -103,4 +103,4 @@ export const DEFAULT_SETTINGS: Settings = {
   dailyGoalMinutes: 15,
 };
 
-export const EXTRACT_VERSION = 1;
+export const EXTRACT_VERSION = 2;
