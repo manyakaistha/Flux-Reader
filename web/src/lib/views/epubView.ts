@@ -1,3 +1,5 @@
+import literataUrl from '@fontsource-variable/literata/files/literata-latin-wght-normal.woff2?url';
+import literataItalicUrl from '@fontsource-variable/literata/files/literata-latin-wght-italic.woff2?url';
 import type { Contents, Rendition } from 'epubjs';
 import { openEpub } from '../epub/extract';
 import { textNodes } from '../epub/walk';
@@ -6,9 +8,9 @@ import { caretFromPoint } from './dom';
 import type { DocViewHandle, DocViewOptions } from './types';
 
 export const EPUB_THEMES: Record<Settings['theme'], { bg: string; fg: string; link: string; mark: string }> = {
-  midnight: { bg: '#0d0f1a', fg: '#e6e3f0', link: '#ffb38a', mark: 'rgba(255,138,92,0.38)' },
-  sepia: { bg: '#f3e9d8', fg: '#3b2f22', link: '#a8542c', mark: 'rgba(214,107,52,0.32)' },
-  paper: { bg: '#fbfaf7', fg: '#1d1c22', link: '#3a4bd8', mark: 'rgba(255,120,60,0.3)' },
+  midnight: { bg: '#10131d', fg: '#e9eaf0', link: '#ffb08f', mark: 'rgba(255,90,54,0.34)' },
+  sepia: { bg: '#f4ead8', fg: '#3a2d1f', link: '#9c3d12', mark: 'rgba(214,92,40,0.28)' },
+  paper: { bg: '#fbfaf6', fg: '#17181d', link: '#b8341a', mark: 'rgba(255,90,54,0.24)' },
 };
 
 type AnyContents = Contents & { sectionIndex: number; document: Document; window: Window; cfiFromRange(r: Range): string; range(cfi: string): Range };
@@ -29,14 +31,25 @@ export async function createEpubView(opts: DocViewOptions): Promise<DocViewHandl
     allowScriptedContent: false,
   } as any);
 
+  // Bundled Literata inside the sandboxed content iframes (offline-safe; parent @font-face doesn't cross frames).
+  rendition.hooks.content.register((contents: AnyContents) => {
+    const style = contents.document.createElement('style');
+    style.textContent =
+      `@font-face{font-family:'Literata Variable';font-style:normal;font-weight:200 900;font-display:swap;src:url(${new URL(literataUrl, location.href)}) format('woff2')}` +
+      `@font-face{font-family:'Literata Variable';font-style:italic;font-weight:200 900;font-display:swap;src:url(${new URL(literataItalicUrl, location.href)}) format('woff2')}`;
+    contents.document.head.appendChild(style);
+  });
+
   const applyTheme = (name: Settings['theme']) => {
     const t = EPUB_THEMES[name];
     rendition.themes.register(name, {
       'html, body': { background: `${t.bg} !important`, color: `${t.fg} !important` },
-      body: { 'font-family': "'Literata', 'Iowan Old Style', Georgia, serif !important", 'line-height': '1.62 !important', padding: '0 6px !important' },
+      body: { 'font-family': "'Literata Variable', 'Iowan Old Style', Georgia, serif !important", 'line-height': '1.66 !important', padding: '0 6px !important', 'font-size': '1.06em' },
       'p, li, blockquote, div': { color: `${t.fg} !important` },
-      a: { color: `${t.link} !important` },
-      '::selection': { background: `${t.mark} !important` },
+      'a[href]': { color: `${t.link} !important` },
+      'a:not([href])': { color: 'inherit !important', 'text-decoration': 'none !important' },
+      '::selection': { background: `${t.mark} !important`, color: 'inherit' },
+      'h1, h2, h3, h4': { color: `${t.fg} !important`, 'font-weight': '600' },
       '.flux-hl': { fill: `${t.mark}`, 'fill-opacity': '1', 'mix-blend-mode': 'normal' },
     });
     rendition.themes.select(name);
@@ -162,6 +175,9 @@ export async function createEpubView(opts: DocViewOptions): Promise<DocViewHandl
     },
     page(delta) {
       void (delta > 0 ? rendition.next() : rendition.prev());
+    },
+    setTheme(name) {
+      applyTheme(name);
     },
     destroy() {
       rendition.destroy();

@@ -25,6 +25,7 @@ export async function createPdfView(opts: DocViewOptions): Promise<DocViewHandle
   const { pdf, close } = await openPdf(opts.data);
   const scroller = document.createElement('div');
   scroller.className = 'pdfv-scroller';
+  scroller.dataset.theme = opts.theme;
   const column = document.createElement('div');
   column.className = 'pdfv-column';
   scroller.appendChild(column);
@@ -226,6 +227,10 @@ export async function createPdfView(opts: DocViewOptions): Promise<DocViewHandle
     },
     page(delta) {
       scroller.scrollBy({ top: delta * scroller.clientHeight * 0.9, behavior: 'smooth' });
+    },
+    setTheme(name) {
+      // Page canvases are recoloured with CSS filters keyed on this attribute (see styles/reader.css).
+      scroller.dataset.theme = name;
     },
     destroy() {
       destroyed = true;

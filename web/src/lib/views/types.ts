@@ -9,6 +9,8 @@ export interface DocViewHandle {
   selectedText(): string;
   /** Turn to next/previous page or screen. */
   page(delta: 1 | -1): void;
+  /** Optional (added by UI workstream): restyle the rendered content for a reader theme. Visual only. */
+  setTheme?(theme: Settings['theme']): void;
   destroy(): void;
 }
 
