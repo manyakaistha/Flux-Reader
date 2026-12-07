@@ -18,11 +18,6 @@ import { useImporter } from './useImporter';
 
 type Sort = 'recent' | 'title' | 'progress';
 
-function greeting() {
-  const h = new Date().getHours();
-  return h < 5 ? 'Late-night reading' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-}
-
 export function Library() {
   const { docs, docsLoaded, refreshDocs, refreshSessions, navigate, settings, openSettings, deleteDoc } = useApp();
   const fx = useEffectsEnabled();
@@ -102,15 +97,15 @@ export function Library() {
       <div className="lib-scroll">
         <header className="lib-header">
           <div className="brand-lockup">
-            <LogoMark size={44} />
-            <Wordmark height={22} />
+            <LogoMark size={40} />
+            <Wordmark height={20} />
           </div>
           <div className="lib-actions">
             <button className="icon-btn glass" aria-label="Settings" data-testid="open-settings" onClick={() => openSettings(true)}>
-              <Icon name="sliders" size={20} />
+              <Icon name="sliders" size={18} />
             </button>
             <button className="btn btn-primary import-btn" data-testid="import" onClick={pick}>
-              <Icon name="plus" size={18} stroke={2.2} />
+              <Icon name="plus" size={16} stroke={2.2} />
               <span>Import</span>
             </button>
           </div>
@@ -133,7 +128,6 @@ export function Library() {
           <EmptyState onImport={pick} />
         ) : (
           <>
-            <p className="greeting rise">{greeting()}</p>
             <section className="lib-top">
               {hero ? <HeroCard key={hero.id} doc={hero} /> : <HeroSkeleton />}
               <StatsStrip />
@@ -145,8 +139,8 @@ export function Library() {
                   Library <span className="count">{docs.length}</span>
                 </h2>
                 <div className="shelf-tools">
-                  <label className="field search glass">
-                    <Icon name="search" size={18} />
+                  <label className="field search">
+                    <Icon name="search" size={16} />
                     <input
                       type="search"
                       placeholder="Search titles & authors"
@@ -240,7 +234,7 @@ export function Library() {
 
 function HeroSkeleton() {
   return (
-    <div className="hero glass hero-skel" aria-busy="true">
+    <div className="hero glass glass-strong hero-skel" aria-busy="true">
       <div className="hero-cover skel" />
       <div className="hero-body">
         <span className="skel skel-line short" />
@@ -255,29 +249,14 @@ function EmptyState({ onImport }: { onImport(): void }) {
   return (
     <section className="empty rise" data-testid="empty">
       <div className="empty-mark">
-        <LogoMark size={168} />
+        <LogoMark size={120} />
       </div>
-      <h1 className="display empty-title">
-        Read faster.
-        <br />
-        <em>Remember more.</em>
-      </h1>
-      <p className="empty-copy muted">Import a PDF or EPUB and Flux streams it one word at a time — your eyes stay still, the words come to you.</p>
+      <h1 className="display empty-title">Your library is empty</h1>
+      <p className="empty-copy muted">Drop a PDF or EPUB to read one word at a time.</p>
       <button className="btn btn-primary btn-lg" onClick={onImport} data-testid="empty-import">
-        <Icon name="plus" size={20} stroke={2.2} /> Import your first book
+        <Icon name="plus" size={18} stroke={2.2} /> Import book
       </button>
       <p className="empty-hint muted">or drop files anywhere</p>
-      <ul className="empty-features">
-        <li className="glass">
-          <Icon name="bolt" size={18} /> RSVP with smart pacing
-        </li>
-        <li className="glass">
-          <Icon name="book" size={18} /> Tap any word to start there
-        </li>
-        <li className="glass">
-          <Icon name="device" size={18} /> Stays on your device
-        </li>
-      </ul>
     </section>
   );
 }

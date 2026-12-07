@@ -45,17 +45,17 @@ export function DocMenu({
       <div ref={ref} className="menu glass glass-strong" role="menu" style={pos} onClick={(e) => e.stopPropagation()} data-testid="doc-menu">
         <p className="menu-title">{doc.title}</p>
         <button role="menuitem" onClick={() => navigate({ name: 'reader', id: doc.id })}>
-          <Icon name="book" size={18} /> Open
+          <Icon name="book" size={16} /> Open
         </button>
         <button role="menuitem" onClick={() => navigate({ name: 'reader', id: doc.id, rsvp: true })}>
-          <Icon name="bolt" size={18} /> Flux read
+          <Icon name="bolt" size={16} /> Flux read
         </button>
         <button role="menuitem" onClick={onDetails} data-testid="doc-details">
-          <Icon name="info" size={18} /> Details
+          <Icon name="info" size={16} /> Details
         </button>
         <hr />
         <button role="menuitem" className="danger" onClick={onDelete} data-testid="doc-delete">
-          <Icon name="trash" size={18} /> Delete
+          <Icon name="trash" size={16} /> Delete
         </button>
       </div>
     </div>,
@@ -122,11 +122,11 @@ export function DeleteDialog({ doc, onCancel, onConfirm }: { doc: DocMeta | null
       testId="delete-dialog"
       footer={
         <>
-          <button className="btn btn-ghost" onClick={onCancel} data-autofocus>
+          <button className="btn btn-secondary btn-sm" onClick={onCancel} data-autofocus>
             Cancel
           </button>
-          <button className="btn btn-danger" onClick={onConfirm} data-testid="confirm-delete">
-            <Icon name="trash" size={18} /> Delete
+          <button className="btn btn-danger btn-sm" onClick={onConfirm} data-testid="confirm-delete">
+            <Icon name="trash" size={16} /> Delete
           </button>
         </>
       }

@@ -20,13 +20,12 @@ export function HeroCard({ doc }: { doc: DocMeta }) {
       enabled={fx}
       theme={theme}
       snapshot={() => backdropSnapshot(theme)}
-      radius={26}
-      tint={theme === 'midnight' ? 0.22 : 0.16}
+      radius={20}
+      tint={theme === 'midnight' ? 0.18 : 0.14}
       className="hero-shell"
       testId="hero"
     >
       <article className="hero">
-        <div className="hero-glow" aria-hidden="true" />
         <button className="hero-cover pressable" onClick={() => navigate({ name: 'reader', id: doc.id })} aria-label={`Open ${doc.title}`}>
           <Cover doc={doc} />
         </button>
@@ -58,10 +57,10 @@ export function HeroCard({ doc }: { doc: DocMeta }) {
                 navigate({ name: 'reader', id: doc.id, rsvp: true });
               }}
             >
-              <Icon name="bolt" size={18} /> Flux read
+              <Icon name="bolt" size={16} /> Flux read
             </button>
-            <button className="btn btn-ghost" data-testid="hero-open" onClick={() => navigate({ name: 'reader', id: doc.id })}>
-              <Icon name="book" size={18} /> {started ? 'Open' : 'Start'}
+            <button className="btn btn-secondary" data-testid="hero-open" onClick={() => navigate({ name: 'reader', id: doc.id })}>
+              <Icon name="book" size={16} /> {started ? 'Open' : 'Start'}
             </button>
           </div>
         </div>

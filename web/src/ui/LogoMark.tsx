@@ -25,12 +25,12 @@ export function LogoMark({ size = 40, animate = true, className = '' }: { size?:
             shape="none"
             repetition={2}
             softness={0.1}
-            shiftRed={0.3}
-            shiftBlue={0.3}
-            distortion={0.07}
-            contour={0.4}
+            shiftRed={0.18}
+            shiftBlue={0.18}
+            distortion={0.05}
+            contour={0.35}
             angle={70}
-            speed={animate ? 1 : 0}
+            speed={animate ? 0.65 : 0}
             scale={1}
             fit="contain"
             minPixelRatio={2}

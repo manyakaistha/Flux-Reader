@@ -77,8 +77,8 @@ export function Sheet({
             <h2 className="display">{title}</h2>
             {subtitle && <p className="muted">{subtitle}</p>}
           </div>
-          <button className="icon-btn sm sheet-close" aria-label="Close" onClick={onClose} data-testid={testId ? `${testId}-close` : undefined}>
-            <Icon name="close" size={20} />
+          <button className="icon-btn sm ghost sheet-close" aria-label="Close" onClick={onClose} data-testid={testId ? `${testId}-close` : undefined}>
+            <Icon name="close" size={18} />
           </button>
         </header>
         <div className="sheet-body">{children}</div>

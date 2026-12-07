@@ -15,9 +15,9 @@ export function StatsStrip() {
   const today = new Date().getDay();
 
   return (
-    <section className="stats" aria-label="Reading stats" data-testid="stats">
-      <button className="stat stat-goal glass pressable" onClick={() => openSettings(true)} aria-label="Daily goal (change in settings)">
-        <ProgressRing value={stats.goalProgress} size={64} stroke={7}>
+    <section className="stats-panel" aria-label="Reading stats" data-testid="stats">
+      <button className="stat-goal pressable" onClick={() => openSettings(true)} aria-label="Daily goal (change in settings)">
+        <ProgressRing value={stats.goalProgress} size={60} stroke={4}>
           <strong>{Math.round(stats.todayMinutes)}</strong>
         </ProgressRing>
         <div className="stat-text">
@@ -36,32 +36,34 @@ export function StatsStrip() {
           </div>
         </div>
       </button>
-      <div className="stat glass">
-        <span className="stat-icon flame">
-          <Icon name="flame" size={20} />
-        </span>
-        <span className="stat-value">
-          {stats.streak}
-          <small> {stats.streak === 1 ? 'day' : 'days'}</small>
-        </span>
-        <span className="stat-label">Streak</span>
-      </div>
-      <div className="stat glass">
-        <span className="stat-icon words">
-          <Icon name="words" size={20} />
-        </span>
-        <span className="stat-value">{formatCompact(stats.weekWords)}</span>
-        <span className="stat-label">Words this week</span>
-      </div>
-      <div className="stat glass">
-        <span className="stat-icon speed">
-          <Icon name="gauge" size={20} />
-        </span>
-        <span className="stat-value">
-          {stats.avgWpm ?? '—'}
-          {stats.avgWpm != null && <small> wpm</small>}
-        </span>
-        <span className="stat-label">Avg speed</span>
+      <div className="stats-metrics">
+        <div className="stat-metric">
+          <span className="stat-label">
+            <Icon name="flame" size={14} />
+            Streak
+          </span>
+          <span className="stat-value">
+            {stats.streak}
+            <small> {stats.streak === 1 ? 'day' : 'days'}</small>
+          </span>
+        </div>
+        <div className="stat-metric">
+          <span className="stat-label">
+            <Icon name="words" size={14} />
+            Words (7d)
+          </span>
+          <span className="stat-value">{formatCompact(stats.weekWords)}</span>
+        </div>
+        <div className="stat-metric">
+          <span className="stat-label">
+            <Icon name="gauge" size={14} />
+            Avg speed
+          </span>
+          <span className="stat-value">
+            {stats.avgWpm ?? '—'}
+            {stats.avgWpm != null && <small> wpm</small>}
+          </span>
+        </div>
       </div>
     </section>
   );
