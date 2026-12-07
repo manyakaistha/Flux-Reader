@@ -1,0 +1,27 @@
+/* Skeleton styles — replaced by the design system. */
+html, body, #root { margin: 0; height: 100%; background: #0d0f1a; color: #e6e3f0; font-family: system-ui, sans-serif; }
+.reader { position: fixed; inset: 0; display: flex; flex-direction: column; }
+.reader-top { display: flex; gap: 12px; align-items: center; padding: 8px 12px; }
+.reader-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader-view { position: relative; flex: 1; min-height: 0; }
+.pdfv-scroller { position: absolute; inset: 0; overflow: auto; }
+.pdfv-column { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px 0 40vh; }
+.pdfv-page { position: relative; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.pdfv-canvas, .pdfv-marks { position: absolute; inset: 0; }
+.pdfv-marks { pointer-events: none; z-index: 2; }
+.flux-mark { position: absolute; background: rgba(255,138,92,.35); border-radius: 4px; box-shadow: 0 0 0 2px rgba(255,138,92,.8); }
+.epubv-host { position: absolute; inset: 0; }
+.read-here { position: fixed; z-index: 20; }
+.rsvp { position: fixed; inset: 0; z-index: 30; background: #0b0d14; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.rsvp-word { font-size: 48px; white-space: pre; }
+.rsvp-word .o { color: #ff5a36; }
+.rsvp-bar { position: absolute; bottom: 24px; display: flex; gap: 12px; align-items: center; }
+/* pdf.js text layer (from pdfjs-dist/web/pdf_viewer.css) */
+.textLayer { position: absolute; text-align: initial; inset: 0; overflow: clip; opacity: 1; line-height: 1; z-index: 3;
+  -webkit-text-size-adjust: none; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; caret-color: CanvasText;
+  --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+.textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; user-select: text; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { z-index: 1; --font-height: 0; font-size: calc(var(--text-scale-factor) * var(--font-height)); --scale-x: 1; --rotate: 0deg; transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.textLayer .markedContent { display: contents; }
+.textLayer ::selection { background: rgba(255,90,54,.35); color: transparent; }
+.textLayer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: 0; cursor: default; user-select: none; }
