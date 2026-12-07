@@ -59,10 +59,10 @@
 }
 .logo-orb {
   position: absolute;
-  left: 59.375%;
-  top: 50%;
-  width: 14.5%;
-  height: 14.5%;
+  left: 67.1875%;
+  top: 27.34375%;
+  width: 12.5%;
+  height: 12.5%;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: var(--accent);

@@ -1,24 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 64" width="736" height="256" fill="none">
   <defs>
-    <linearGradient id="flux-wm-ink-l" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+    <linearGradient id="flux-wm-l-ink" x1="10" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#1D2236"/>
       <stop offset="55%" stop-color="#111422"/>
       <stop offset="100%" stop-color="#241B38"/>
     </linearGradient>
-    <radialGradient id="flux-wm-coral-l" cx="38%" cy="32%" r="68%">
+    <radialGradient id="flux-wm-l-coral" cx="38%" cy="32%" r="68%">
       <stop offset="0%" stop-color="#FF8566"/>
       <stop offset="50%" stop-color="#FF5A36"/>
       <stop offset="100%" stop-color="#DB3916"/>
     </radialGradient>
+  
   </defs>
-  <path fill="url(#flux-wm-ink-l)" d="M 14 12 H 51.2 A 1.4 1.4 0 0 1 52.5 13.9 L 50.1 19.1 A 1.5 1.5 0 0 1 48.7 20 H 40 V 22.8 A 2 2 0 0 1 36 22.8 V 20 H 21 V 50 A 2 2 0 0 1 19 52 H 14 A 2 2 0 0 1 12 50 V 14 A 2 2 0 0 1 14 12 Z"/>
-  <path fill="url(#flux-wm-ink-l)" d="M 19.5 28 H 32.25 A 7 7 0 0 0 32.25 36 H 19.5 Z"/>
-  <rect x="36" y="39.5" width="4" height="12.5" rx="2" fill="#181D30"/>
-  <circle cx="38" cy="32" r="4.4" fill="url(#flux-wm-coral-l)"/>
+  <!-- Twin Flux Ribbons mark -->
+  <path d="M 12 27.5 C 18 16.5, 26 16.5, 32 25.5 C 38 34.5, 46 34.5, 52 23.5" stroke="url(#flux-wm-l-ink)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M 12 41.5 C 18 30.5, 26 30.5, 32 39.5 C 38 48.5, 46 48.5, 52 37.5" stroke="url(#flux-wm-l-ink)" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="43" cy="17.5" r="3.8" fill="url(#flux-wm-l-coral)"/>
+  <!-- Hand-drawn geometric "Flux" wordmark (pure paths) -->
   <g fill="#111422">
+    <!-- F -->
     <path d="M 70.4 17 H 93.4 A 1.1 1.1 0 0 1 94.4 18.5 L 92.9 21.6 A 1.2 1.2 0 0 1 91.8 22.3 H 75.2 V 30.2 H 89.0 A 1.2 1.2 0 0 1 90.2 31.4 V 34.0 A 1.2 1.2 0 0 1 89.0 35.2 H 75.2 V 46.8 A 1.2 1.2 0 0 1 74.0 48 H 70.4 A 1.2 1.2 0 0 1 69.2 46.8 V 18.2 A 1.2 1.2 0 0 1 70.4 17 Z"/>
+    <!-- l -->
     <rect x="100.5" y="16" width="5.6" height="32" rx="1.4"/>
+    <!-- u -->
     <path d="M 115.9 25 H 118.7 A 1.4 1.4 0 0 1 120.1 26.4 V 37.4 C 120.1 41.5 122.4 43.6 125.9 43.6 C 129.6 43.6 131.9 41.3 131.9 37.2 V 26.4 A 1.4 1.4 0 0 1 133.3 25 H 136.1 A 1.4 1.4 0 0 1 137.5 26.4 V 46.6 A 1.4 1.4 0 0 1 136.1 48 H 133.4 A 1.2 1.2 0 0 1 132.2 46.8 V 45.2 C 130.6 47.2 128.0 48.5 124.5 48.5 C 118.5 48.5 114.5 44.5 114.5 38.0 V 26.4 A 1.4 1.4 0 0 1 115.9 25 Z"/>
+    <!-- x -->
     <path d="M 146.2 25 H 150.6 L 157.0 33.0 L 163.4 25 H 167.8 A 1.0 1.0 0 0 1 168.6 26.6 L 159.8 36.5 L 168.6 46.4 A 1.0 1.0 0 0 1 167.8 48 H 163.4 L 157.0 40.0 L 150.6 48 H 146.2 A 1.0 1.0 0 0 1 145.4 46.4 L 154.2 36.5 L 145.4 26.6 A 1.0 1.0 0 0 1 146.2 25 Z"/>
   </g>
 </svg>

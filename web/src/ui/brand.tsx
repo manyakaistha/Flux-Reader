@@ -1,15 +1,15 @@
 // Static brand marks, inlined from brand/logo-mark-*.svg and brand/logo-wordmark*.svg (brand workstream)
 // so they ship inside the bundle (offline Android) without reaching outside web/.
-const F_PATH = 'M 14 12 H 51.2 A 1.4 1.4 0 0 1 52.5 13.9 L 50.1 19.1 A 1.5 1.5 0 0 1 48.7 20 H 40 V 22.8 A 2 2 0 0 1 36 22.8 V 20 H 21 V 50 A 2 2 0 0 1 19 52 H 14 A 2 2 0 0 1 12 50 V 14 A 2 2 0 0 1 14 12 Z';
-const BAR_PATH = 'M 19.5 28 H 32.25 A 7 7 0 0 0 32.25 36 H 19.5 Z';
+const WAVE_1_D = 'M 12 27.5 C 18 16.5, 26 16.5, 32 25.5 C 38 34.5, 46 34.5, 52 23.5';
+const WAVE_2_D = 'M 12 41.5 C 18 30.5, 26 30.5, 32 39.5 C 38 48.5, 46 48.5, 52 37.5';
 
-/** Static "F" mark (silver on dark themes, ink on light themes) with the coral focal orb. */
+/** Static Twin Flux Ribbons mark (silver on dark themes, ink on light themes) with the coral focal orb. */
 export function StaticMark({ light, size = 40 }: { light: boolean; size?: number }) {
   const id = light ? 'fm-l' : 'fm-d';
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
+    <svg viewBox="0 0 64 64" width={size} height={size} fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}-m`} x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+        <linearGradient id={`${id}-m`} x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
           {light ? (
             <>
               <stop offset="0%" stopColor="#1D2236" />
@@ -32,10 +32,9 @@ export function StaticMark({ light, size = 40 }: { light: boolean; size?: number
           <stop offset="100%" stopColor="#E03D1A" />
         </radialGradient>
       </defs>
-      <path fill={`url(#${id}-m)`} d={F_PATH} />
-      <path fill={`url(#${id}-m)`} d={BAR_PATH} />
-      <rect x="36" y="39.5" width="4" height="12.5" rx="2" fill={`url(#${id}-m)`} />
-      <circle cx="38" cy="32" r="4.4" fill={`url(#${id}-c)`} />
+      <path d={WAVE_1_D} stroke={`url(#${id}-m)`} strokeWidth="6.5" strokeLinecap="round" />
+      <path d={WAVE_2_D} stroke={`url(#${id}-m)`} strokeWidth="6.5" strokeLinecap="round" />
+      <circle cx="43" cy="17.5" r="3.8" fill={`url(#${id}-c)`} />
     </svg>
   );
 }

@@ -12,53 +12,146 @@ const androidDir = path.join(__dirname, 'android');
 fs.mkdirSync(webBrandDir, { recursive: true });
 fs.mkdirSync(androidDir, { recursive: true });
 
-// Canonical mark geometry on 64x64 viewBox (bounds: x=12..52.5, y=12..52)
-function renderMarkSvg({ mode = 'metal', size = 512, paddingRatio = 0 } = {}) {
-  // Default mark occupies 12..52 in 64x64 (~62.5%).
-  // Optional extra paddingRatio shrinks the mark inward cleanly via viewBox expansion.
+// Canonical "Twin Flux Ribbons" mark geometry on 64x64 viewBox (bounds: x=8.75..55.25, y=13.7..48.0)
+const WAVE_1_D = 'M 12 27.5 C 18 16.5, 26 16.5, 32 25.5 C 38 34.5, 46 34.5, 52 23.5';
+const WAVE_2_D = 'M 12 41.5 C 18 30.5, 26 30.5, 32 39.5 C 38 48.5, 46 48.5, 52 37.5';
+const ORB = { cx: 43, cy: 17.5, r: 3.8 };
+const WAVE_STROKE = 6.5;
+
+const WORDMARK_LETTERS_PATHS = `
+    <!-- F -->
+    <path d="M 70.4 17 H 93.4 A 1.1 1.1 0 0 1 94.4 18.5 L 92.9 21.6 A 1.2 1.2 0 0 1 91.8 22.3 H 75.2 V 30.2 H 89.0 A 1.2 1.2 0 0 1 90.2 31.4 V 34.0 A 1.2 1.2 0 0 1 89.0 35.2 H 75.2 V 46.8 A 1.2 1.2 0 0 1 74.0 48 H 70.4 A 1.2 1.2 0 0 1 69.2 46.8 V 18.2 A 1.2 1.2 0 0 1 70.4 17 Z"/>
+    <!-- l -->
+    <rect x="100.5" y="16" width="5.6" height="32" rx="1.4"/>
+    <!-- u -->
+    <path d="M 115.9 25 H 118.7 A 1.4 1.4 0 0 1 120.1 26.4 V 37.4 C 120.1 41.5 122.4 43.6 125.9 43.6 C 129.6 43.6 131.9 41.3 131.9 37.2 V 26.4 A 1.4 1.4 0 0 1 133.3 25 H 136.1 A 1.4 1.4 0 0 1 137.5 26.4 V 46.6 A 1.4 1.4 0 0 1 136.1 48 H 133.4 A 1.2 1.2 0 0 1 132.2 46.8 V 45.2 C 130.6 47.2 128.0 48.5 124.5 48.5 C 118.5 48.5 114.5 44.5 114.5 38.0 V 26.4 A 1.4 1.4 0 0 1 115.9 25 Z"/>
+    <!-- x -->
+    <path d="M 146.2 25 H 150.6 L 157.0 33.0 L 163.4 25 H 167.8 A 1.0 1.0 0 0 1 168.6 26.6 L 159.8 36.5 L 168.6 46.4 A 1.0 1.0 0 0 1 167.8 48 H 163.4 L 157.0 40.0 L 150.6 48 H 146.2 A 1.0 1.0 0 0 1 145.4 46.4 L 154.2 36.5 L 145.4 26.6 A 1.0 1.0 0 0 1 146.2 25 Z"/>`;
+
+function markDefs(mode, uid) {
+  if (mode === 'white-silhouette') {
+    return { defs: '', stroke: '#FFFFFF', coral: '#FFFFFF' };
+  }
+  if (mode === 'light') {
+    return {
+      defs: `<defs>
+    <linearGradient id="${uid}-ink" x1="10" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D2236"/>
+      <stop offset="55%" stop-color="#111422"/>
+      <stop offset="100%" stop-color="#241B38"/>
+    </linearGradient>
+    <radialGradient id="${uid}-coral" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FF8566"/>
+      <stop offset="50%" stop-color="#FF5A36"/>
+      <stop offset="100%" stop-color="#DB3916"/>
+    </radialGradient>
+  </defs>`,
+      stroke: `url(#${uid}-ink)`,
+      coral: `url(#${uid}-coral)`,
+    };
+  }
+  return {
+    defs: `<defs>
+    <linearGradient id="${uid}-metal" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="28%" stop-color="#E2E7F3"/>
+      <stop offset="56%" stop-color="#9BA5BE"/>
+      <stop offset="82%" stop-color="#CFD6E6"/>
+      <stop offset="100%" stop-color="#F1F4FA"/>
+    </linearGradient>
+    <radialGradient id="${uid}-coral" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FF9475"/>
+      <stop offset="48%" stop-color="#FF5A36"/>
+      <stop offset="100%" stop-color="#E03D1A"/>
+    </radialGradient>
+  </defs>`,
+    stroke: `url(#${uid}-metal)`,
+    coral: `url(#${uid}-coral)`,
+  };
+}
+
+function renderMarkSvg({ mode = 'metal', size = 512, paddingRatio = 0, uid = 'flux' } = {}) {
   const pad = (64 * paddingRatio) / (1 - 2 * paddingRatio);
   const vbMin = -pad;
   const vbSpan = 64 + 2 * pad;
-
-  if (mode === 'white-silhouette') {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vbMin} ${vbMin} ${vbSpan} ${vbSpan}" width="${size}" height="${size}" fill="none">
-      <path fill="#FFFFFF" d="M 14 12 H 51.2 A 1.4 1.4 0 0 1 52.5 13.9 L 50.1 19.1 A 1.5 1.5 0 0 1 48.7 20 H 40 V 22.8 A 2 2 0 0 1 36 22.8 V 20 H 21 V 50 A 2 2 0 0 1 19 52 H 14 A 2 2 0 0 1 12 50 V 14 A 2 2 0 0 1 14 12 Z"/>
-      <path fill="#FFFFFF" d="M 19.5 28 H 32.25 A 7 7 0 0 0 32.25 36 H 19.5 Z"/>
-      <rect x="36" y="39.5" width="4" height="12.5" rx="2" fill="#FFFFFF"/>
-      <circle cx="38" cy="32" r="4.4" fill="#FFFFFF"/>
-    </svg>`;
-  }
+  const { defs, stroke, coral } = markDefs(mode, uid);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vbMin} ${vbMin} ${vbSpan} ${vbSpan}" width="${size}" height="${size}" fill="none">
-    <defs>
-      <linearGradient id="m" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#FFFFFF"/>
-        <stop offset="28%" stop-color="#E2E7F3"/>
-        <stop offset="56%" stop-color="#9BA5BE"/>
-        <stop offset="82%" stop-color="#CFD6E6"/>
-        <stop offset="100%" stop-color="#F1F4FA"/>
-      </linearGradient>
-      <linearGradient id="rim" x1="12" y1="12" x2="50" y2="50" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/>
-      </linearGradient>
-      <linearGradient id="tick" x1="36" y1="39.5" x2="40" y2="52" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#E8ECF6"/>
-        <stop offset="50%" stop-color="#A5B0C9"/>
-        <stop offset="100%" stop-color="#DCE2F0"/>
-      </linearGradient>
-      <radialGradient id="coral" cx="38%" cy="32%" r="68%">
-        <stop offset="0%" stop-color="#FF9475"/>
-        <stop offset="48%" stop-color="#FF5A36"/>
-        <stop offset="100%" stop-color="#E03D1A"/>
-      </radialGradient>
-    </defs>
-    <path fill="url(#m)" d="M 14 12 H 51.2 A 1.4 1.4 0 0 1 52.5 13.9 L 50.1 19.1 A 1.5 1.5 0 0 1 48.7 20 H 40 V 22.8 A 2 2 0 0 1 36 22.8 V 20 H 21 V 50 A 2 2 0 0 1 19 52 H 14 A 2 2 0 0 1 12 50 V 14 A 2 2 0 0 1 14 12 Z"/>
-    <path fill="url(#m)" d="M 19.5 28 H 32.25 A 7 7 0 0 0 32.25 36 H 19.5 Z"/>
-    <path fill="none" stroke="url(#rim)" stroke-width="0.65" stroke-linecap="round" d="M 12.45 49.5 V 14.2 A 1.75 1.75 0 0 1 14.2 12.45 H 50.8"/>
-    <rect x="36" y="39.5" width="4" height="12.5" rx="2" fill="url(#tick)"/>
-    <circle cx="38" cy="32" r="4.4" fill="url(#coral)"/>
-  </svg>`;
+  ${defs}
+  <path d="${WAVE_1_D}" stroke="${stroke}" stroke-width="${WAVE_STROKE}" stroke-linecap="round"/>
+  <path d="${WAVE_2_D}" stroke="${stroke}" stroke-width="${WAVE_STROKE}" stroke-linecap="round"/>
+  <circle cx="${ORB.cx}" cy="${ORB.cy}" r="${ORB.r}" fill="${coral}"/>
+</svg>`;
+}
+
+function renderWordmarkSvg({ mode = 'metal', uid = 'flux-wm' } = {}) {
+  const { defs, stroke, coral } = markDefs(mode, uid);
+  const textFill = mode === 'light'
+    ? '#111422'
+    : `url(#${uid}-text)`;
+  const textGradient = mode === 'light'
+    ? ''
+    : `
+    <linearGradient id="${uid}-text" x1="69" y1="16" x2="170" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F9FD"/>
+      <stop offset="55%" stop-color="#E2E7F3"/>
+      <stop offset="100%" stop-color="#C6CFE3"/>
+    </linearGradient>`;
+
+  const combinedDefs = defs.replace('</defs>', `${textGradient}\n  </defs>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 64" width="736" height="256" fill="none">
+  ${combinedDefs}
+  <!-- Twin Flux Ribbons mark -->
+  <path d="${WAVE_1_D}" stroke="${stroke}" stroke-width="${WAVE_STROKE}" stroke-linecap="round"/>
+  <path d="${WAVE_2_D}" stroke="${stroke}" stroke-width="${WAVE_STROKE}" stroke-linecap="round"/>
+  <circle cx="${ORB.cx}" cy="${ORB.cy}" r="${ORB.r}" fill="${coral}"/>
+  <!-- Hand-drawn geometric "Flux" wordmark (pure paths) -->
+  <g fill="${textFill}">${WORDMARK_LETTERS_PATHS}
+  </g>
+</svg>`;
+}
+
+function renderFaviconSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="fav-bg" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D14"/>
+      <stop offset="52%" stop-color="#161B2E"/>
+      <stop offset="100%" stop-color="#261C38"/>
+    </linearGradient>
+    <radialGradient id="fav-glow" cx="68%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#4B2B72" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#261C38" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fav-coral-aura" cx="62%" cy="40%" r="38%">
+      <stop offset="0%" stop-color="#FF5A36" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FF5A36" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fav-metal" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#E4E9F5"/>
+      <stop offset="75%" stop-color="#A5B0C7"/>
+      <stop offset="100%" stop-color="#DDE3F2"/>
+    </linearGradient>
+    <radialGradient id="fav-coral" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FF9475"/>
+      <stop offset="48%" stop-color="#FF5A36"/>
+      <stop offset="100%" stop-color="#E03D1A"/>
+    </radialGradient>
+  </defs>
+  <!-- Deep obsidian-indigo-plum rounded tile -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#fav-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#fav-glow)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#fav-coral-aura)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <!-- Twin Flux Ribbons + coral focal orb (inset slightly inside tile) -->
+  <g transform="translate(32 32) scale(0.84) translate(-32 -32)">
+    <path d="${WAVE_1_D}" stroke="url(#fav-metal)" stroke-width="${WAVE_STROKE}" stroke-linecap="round"/>
+    <path d="${WAVE_2_D}" stroke="url(#fav-metal)" stroke-width="${WAVE_STROKE}" stroke-linecap="round"/>
+    <circle cx="${ORB.cx}" cy="${ORB.cy}" r="${ORB.r}" fill="url(#fav-coral)"/>
+  </g>
+</svg>`;
 }
 
 function rasterizeSvg(svgString, width, height = width) {
@@ -129,7 +222,6 @@ async function buildAppBackdrop(size, { shape = 'square', border = false, grainA
   const rawBuf = await rasterizeSvg(bgSvg, size, size);
   const { data, info } = await sharp(rawBuf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 
-  // For huge splash (2732), tile a 683x683 grain or generate directly (2732^2 is 7.4M pixels -> ~60ms in V8)
   const grained = addFineGrain(data, info.width, info.height, grainAmplitude);
   return sharp(grained, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
 }
@@ -166,10 +258,10 @@ async function renderIcon({ outPath, size, shape = 'square', border = false, mar
 async function verifyOutputs() {
   const checks = [];
 
-  // 1. Verify logo-mask.png (1024x1024, pure white on transparent, generous padding)
+  // 1. Verify logo-mask.png (256x256, pure white on transparent, generous padding)
   {
     const { data, info } = await sharp(path.join(webBrandDir, 'logo-mask.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    if (info.width !== 1024 || info.height !== 1024) throw new Error(`logo-mask size ${info.width}x${info.height}`);
+    if (info.width !== 256 || info.height !== 256) throw new Error(`logo-mask size ${info.width}x${info.height}`);
     let nonWhite = 0;
     let edgeOpaque = 0;
     for (let y = 0; y < info.height; y++) {
@@ -178,14 +270,14 @@ async function verifyOutputs() {
         const a = data[i + 3];
         if (a > 0) {
           if (data[i] !== 255 || data[i + 1] !== 255 || data[i + 2] !== 255) nonWhite++;
-          if (x < 64 || x >= 960 || y < 64 || y >= 960) edgeOpaque++;
+          if (x < 16 || x >= 240 || y < 16 || y >= 240) edgeOpaque++;
         }
       }
     }
     if (nonWhite > 0 || edgeOpaque > 0) {
       throw new Error(`logo-mask failed purity check: nonWhite=${nonWhite}, edgeOpaque=${edgeOpaque}`);
     }
-    checks.push('logo-mask.png: 1024x1024 pure #FFFFFF on transparent, >64px edge padding OK');
+    checks.push('logo-mask.png: 256x256 pure #FFFFFF on transparent, >16px edge padding OK');
   }
 
   // 2. Verify Android adaptive foreground & monochrome stay strictly inside 66% safe circle (r <= 142.56px of 432x432)
@@ -244,7 +336,6 @@ async function generatePreviewSheet() {
   const W = 1800;
   const H = 1660;
 
-  // Checkerboard tile for transparent assets
   const checkerSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">
     <defs>
       <pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -258,7 +349,6 @@ async function generatePreviewSheet() {
   const checker160 = await rasterizeSvg(checkerSvg, 160, 160);
   const checker140 = await sharp(checker160).resize(140, 140).png().toBuffer();
 
-  // Read SVG sources
   const markPrimary = fs.readFileSync(path.join(__dirname, 'logo-mark.svg'), 'utf8');
   const markDark = fs.readFileSync(path.join(__dirname, 'logo-mark-dark.svg'), 'utf8');
   const markLight = fs.readFileSync(path.join(__dirname, 'logo-mark-light.svg'), 'utf8');
@@ -289,7 +379,7 @@ async function generatePreviewSheet() {
 
     <!-- Header -->
     <text x="56" y="54" fill="#F4F6FC" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5">FLUX READER v2 — BRAND &amp; ICON CONTACT SHEET</text>
-    <text x="56" y="80" fill="#8D96B2" font-family="system-ui, -apple-system, sans-serif" font-size="14">Geometric F + Vertical ORP Crosshair Notch  |  Liquid-Metal Silver + Coral (#FF5A36)  |  Obsidian / Indigo / Plum (#0B0D14 · #161B2E · #261C38)</text>
+    <text x="56" y="80" fill="#8D96B2" font-family="system-ui, -apple-system, sans-serif" font-size="14">Twin Flux Ribbons + Coral Focal Orb  |  Liquid-Metal Silver + Coral (#FF5A36)  |  Obsidian / Indigo / Plum (#0B0D14 · #161B2E · #261C38)</text>
 
     <!-- Section 1: Marks & Wordmarks -->
     <text x="56" y="122" fill="#9AA4C2" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">01 · VECTOR MARKS &amp; WORDMARKS (DARK &amp; LIGHT VARIANTS)</text>
@@ -304,9 +394,9 @@ async function generatePreviewSheet() {
     <text x="1560" y="346" fill="#4B5470" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">logo-wordmark-light.svg</text>
 
     <!-- Section 2: LiquidMetal Mask & Favicon Readability -->
-    <text x="56" y="408" fill="#9AA4C2" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">02 · SHADER MASK (1024px) &amp; FAVICON LEGIBILITY (16px / 32px / 48px ON DARK &amp; LIGHT CHROME)</text>
+    <text x="56" y="408" fill="#9AA4C2" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">02 · SHADER MASK (256px) &amp; FAVICON LEGIBILITY (16px / 32px / 48px ON DARK &amp; LIGHT CHROME)</text>
     <rect x="56" y="422" width="380" height="240" rx="18" fill="#121624" stroke="#232940"/>
-    <text x="246" y="644" fill="#8D96B2" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">logo-mask.png (1024x1024 pure #FFF on alpha)</text>
+    <text x="246" y="644" fill="#8D96B2" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">logo-mask.png (256x256 pure #FFF on alpha)</text>
 
     <rect x="456" y="422" width="634" height="240" rx="18" fill="#141824" stroke="#252C44"/>
     <text x="484" y="452" fill="#8D96B2" font-family="system-ui, sans-serif" font-size="12" font-weight="600">DARK BROWSER TAB CHROME</text>
@@ -354,7 +444,6 @@ async function generatePreviewSheet() {
     <!-- Dark wallpaper card -->
     <rect x="56" y="1300" width="826" height="310" rx="22" fill="url(#dark-wall)" stroke="#2E3654"/>
     <text x="88" y="1334" fill="#A0AAC8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">DARK HOME SCREEN</text>
-    <!-- Sibling placeholder app icons -->
     <rect x="130" y="1378" width="96" height="96" rx="22" fill="#23283E" stroke="#363E5E"/>
     <rect x="156" y="1404" width="44" height="44" rx="10" fill="#465178" opacity="0.5"/>
     <text x="178" y="1496" fill="#B5BED8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Notes</text>
@@ -363,7 +452,6 @@ async function generatePreviewSheet() {
     <circle cx="324" cy="1426" r="22" fill="#3D7099" opacity="0.65"/>
     <text x="324" y="1496" fill="#B5BED8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Browser</text>
 
-    <!-- Flux Icon goes at x=422, y=1378 -->
     <text x="470" y="1496" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Flux</text>
 
     <rect x="568" y="1378" width="96" height="96" rx="22" fill="#272038" stroke="#3D3157"/>
@@ -393,7 +481,6 @@ async function generatePreviewSheet() {
     <circle cx="1186" cy="1426" r="22" fill="#6AA8E8"/>
     <text x="1186" y="1496" fill="#2A3147" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Browser</text>
 
-    <!-- Flux Icon goes at x=1284, y=1378 -->
     <text x="1332" y="1496" fill="#111422" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Flux</text>
 
     <rect x="1430" y="1378" width="96" height="96" rx="22" fill="#FAF6FF" stroke="#DED6EB"/>
@@ -415,7 +502,6 @@ async function generatePreviewSheet() {
   const baseBuf = await rasterizeSvg(baseSvg, W, H);
   const comp = [];
 
-  // Row 1 renders
   comp.push({ input: await rasterizeSvg(markPrimary, 140, 140), left: 80, top: 170 });
   comp.push({ input: await rasterizeSvg(markDark, 140, 140), left: 250, top: 170 });
   comp.push({ input: await rasterizeSvg(wmPrimary, 360, 125), left: 415, top: 178 });
@@ -423,7 +509,6 @@ async function generatePreviewSheet() {
   comp.push({ input: await rasterizeSvg(markLight, 140, 140), left: 1222, top: 170 });
   comp.push({ input: await rasterizeSvg(wmLight, 340, 118), left: 1388, top: 181 });
 
-  // Row 2: Mask + Favicons
   comp.push({ input: checker160, left: 166, top: 446 });
   const maskThumb = await sharp(path.join(webBrandDir, 'logo-mask.png')).resize(160, 160).png().toBuffer();
   comp.push({ input: maskThumb, left: 166, top: 446 });
@@ -434,7 +519,6 @@ async function generatePreviewSheet() {
   const fav48 = await rasterizeSvg(favSvg, 48, 48);
   const fav64 = await rasterizeSvg(favSvg, 64, 64);
 
-  // Dark tab + scales
   comp.push({ input: fav16, left: 498, top: 484 });
   comp.push({ input: fav16, left: 526, top: 562 });
   comp.push({ input: fav16Zoom, left: 608, top: 534 });
@@ -442,7 +526,6 @@ async function generatePreviewSheet() {
   comp.push({ input: fav48, left: 866, top: 546 });
   comp.push({ input: fav64, left: 976, top: 538 });
 
-  // Light tab + scales
   comp.push({ input: fav16, left: 1152, top: 484 });
   comp.push({ input: fav16, left: 1180, top: 562 });
   comp.push({ input: fav16Zoom, left: 1262, top: 534 });
@@ -450,7 +533,6 @@ async function generatePreviewSheet() {
   comp.push({ input: fav48, left: 1520, top: 546 });
   comp.push({ input: fav64, left: 1630, top: 538 });
 
-  // Row 3: Web & iOS Icons
   const appleThumb = await sharp(path.join(webBrandDir, 'apple-touch-icon.png')).resize(140, 140).png().toBuffer();
   const icon192Thumb = await sharp(path.join(webBrandDir, 'icon-192.png')).resize(140, 140).png().toBuffer();
   const icon512Thumb = await sharp(path.join(webBrandDir, 'icon-512.png')).resize(140, 140).png().toBuffer();
@@ -484,7 +566,6 @@ async function generatePreviewSheet() {
   comp.push({ input: maskableCircle, left: 1150, top: 750 });
   comp.push({ input: maskableSquircle, left: 1410, top: 750 });
 
-  // Row 4: Android Adaptive + Legacy + Splash
   const bgThumb = await sharp(path.join(androidDir, 'ic_launcher_background.png')).resize(140, 140).png().toBuffer();
   const fgThumb = await sharp(path.join(androidDir, 'ic_launcher_foreground.png')).resize(140, 140).png().toBuffer();
   const monoThumb = await sharp(path.join(androidDir, 'ic_launcher_monochrome.png')).resize(140, 140).png().toBuffer();
@@ -515,7 +596,6 @@ async function generatePreviewSheet() {
   comp.push({ input: legacyRdThumb, left: 1220, top: 1034 });
   comp.push({ input: splashThumb, left: 1485, top: 1034 });
 
-  // Row 5: Home screen icons (96x96 + 36x36 dock)
   const fluxHome96 = await sharp(path.join(webBrandDir, 'icon-512.png')).resize(96, 96).png().toBuffer();
   const fluxDock36 = await sharp(path.join(webBrandDir, 'icon-192.png')).resize(36, 36).png().toBuffer();
 
@@ -532,15 +612,27 @@ async function generatePreviewSheet() {
 }
 
 (async () => {
+  console.log('Writing Flux Reader SVG sources...');
+
+  fs.writeFileSync(path.join(__dirname, 'logo-mark.svg'), renderMarkSvg({ mode: 'metal', size: 512, uid: 'flux' }) + '\n');
+  fs.writeFileSync(path.join(__dirname, 'logo-mark-dark.svg'), renderMarkSvg({ mode: 'metal', size: 512, uid: 'flux-dark' }) + '\n');
+  fs.writeFileSync(path.join(__dirname, 'logo-mark-light.svg'), renderMarkSvg({ mode: 'light', size: 512, uid: 'flux-light' }) + '\n');
+
+  fs.writeFileSync(path.join(__dirname, 'logo-wordmark.svg'), renderWordmarkSvg({ mode: 'metal', uid: 'flux-wm' }) + '\n');
+  fs.writeFileSync(path.join(__dirname, 'logo-wordmark-dark.svg'), renderWordmarkSvg({ mode: 'metal', uid: 'flux-wm-d' }) + '\n');
+  fs.writeFileSync(path.join(__dirname, 'logo-wordmark-light.svg'), renderWordmarkSvg({ mode: 'light', uid: 'flux-wm-l' }) + '\n');
+
+  const faviconSvg = renderFaviconSvg() + '\n';
+  fs.writeFileSync(path.join(rootDir, 'web/public/favicon.svg'), faviconSvg);
+
   console.log('Rendering Flux Reader brand PNG assets...');
 
-  // 1. Web liquid-metal mask (1024x1024 pure white on transparent, centered with ~19% padding -> mark spans ~62.5%)
-  const rawMask = await rasterizeSvg(renderMarkSvg({ mode: 'white-silhouette', size: 1024 }), 1024, 1024);
+  // 1. Web liquid-metal mask (256x256 pure white on transparent, centered with generous padding)
+  const rawMask = await rasterizeSvg(renderMarkSvg({ mode: 'white-silhouette', size: 256 }), 256, 256);
   const pureMask = await forcePureWhiteMask(rawMask);
   fs.writeFileSync(path.join(webBrandDir, 'logo-mask.png'), pureMask);
 
   // 2. Web favicon-32.png (rendered directly from web/public/favicon.svg for 1:1 parity)
-  const faviconSvg = fs.readFileSync(path.join(rootDir, 'web/public/favicon.svg'), 'utf8');
   const fav32Buf = await rasterizeSvg(faviconSvg, 32, 32);
   await sharp(fav32Buf).png({ compressionLevel: 9 }).toFile(path.join(webBrandDir, 'favicon-32.png'));
 
@@ -576,12 +668,11 @@ async function generatePreviewSheet() {
     size: 512,
     shape: 'square',
     border: false,
-    markScale: 0.74, // Mark occupies ~46% of canvas -> well inside 80% & even 66% maskable safe circles
+    markScale: 0.74,
     grainAmplitude: 5,
   });
 
   // 5. Android Adaptive Icon layers (432x432)
-  // Mark occupies 12..52 (62.5%) of SVG; scaling SVG to 264px inside 432x432 puts corner radius at ~116px < 132px (61%) & 142.5px (66%)
   const adaptiveBox = 264;
   const adaptiveOffset = Math.round((432 - adaptiveBox) / 2); // 84px
 
@@ -629,7 +720,7 @@ async function generatePreviewSheet() {
     size: 2732,
     shape: 'square',
     border: false,
-    markScale: 0.28, // Centered crisp hero mark (~480px mark inside 2732x2732 canvas)
+    markScale: 0.28,
     grainAmplitude: 4,
   });
 
