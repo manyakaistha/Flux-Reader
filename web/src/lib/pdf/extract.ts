@@ -77,7 +77,7 @@ async function renderCover(pdf: PDFDocumentProxy): Promise<Blob | undefined> {
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(viewport.width);
     canvas.height = Math.round(viewport.height);
-    await page.render({ canvas, viewport }).promise;
+    await page.render({ canvasContext: canvas.getContext('2d')!, viewport }).promise;
     return await new Promise<Blob | undefined>((res) => canvas.toBlob((b) => res(b ?? undefined), 'image/jpeg', 0.8));
   } catch {
     return undefined;
