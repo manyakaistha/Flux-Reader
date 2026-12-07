@@ -252,11 +252,7 @@ function EmptyState({ onImport }: { onImport(): void }) {
         <LogoMark size={120} />
       </div>
       <h1 className="display empty-title">Your library is empty</h1>
-      <p className="empty-copy muted">
-        Drop a PDF or EPUB to read one word at a time.
-        <br />
-        Your place and reading stats stay in sync.
-      </p>
+      <p className="empty-copy muted">Drop a PDF or EPUB to read one word at a time.</p>
       <button className="btn btn-primary btn-lg" onClick={onImport} data-testid="empty-import">
         <Icon name="plus" size={18} stroke={2.2} /> Import book
       </button>

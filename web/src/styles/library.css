@@ -204,6 +204,11 @@
   padding: 12px 14px;
   min-width: 0;
 }
+@media (max-width: 480px) {
+  .stat-metric {
+    padding: 11px 10px;
+  }
+}
 .stat-metric + .stat-metric {
   border-left: 1px solid var(--hairline);
 }
@@ -618,7 +623,7 @@
   letter-spacing: -0.025em;
 }
 .empty-copy {
-  max-width: 38ch;
+  max-width: 28ch;
   font-size: 14.5px;
   line-height: 1.5;
 }

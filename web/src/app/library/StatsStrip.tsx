@@ -50,7 +50,7 @@ export function StatsStrip() {
         <div className="stat-metric">
           <span className="stat-label">
             <Icon name="words" size={14} />
-            Words this week
+            Words (7d)
           </span>
           <span className="stat-value">{formatCompact(stats.weekWords)}</span>
         </div>
