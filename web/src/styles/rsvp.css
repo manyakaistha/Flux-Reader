@@ -441,6 +441,8 @@
 @media (min-width: 960px) {
   .rsvp {
     background:
+      radial-gradient(50% 65% at 0% 28%, rgba(139, 108, 255, 0.34), transparent 72%),
+      radial-gradient(50% 65% at 100% 72%, rgba(255, 90, 54, 0.3), transparent 72%),
       linear-gradient(color-mix(in srgb, var(--page-bg) 40%, transparent), color-mix(in srgb, var(--page-bg) 40%, transparent)),
       var(--static-gradient);
   }

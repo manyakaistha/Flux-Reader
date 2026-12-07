@@ -41,7 +41,16 @@ for (const vp of [{ w: 1440, h: 900 }, { w: 1920, h: 1080 }]) {
     await page.screenshot({ path: `${OUT}/${vp.w}-rsvp.png` });
     const [rt, st, ft] = [await box(page, '.rsvp-top'), await box(page, '.rsvp-stage'), await box(page, '.rsvp-footer')];
     expect(new Set([rt.l, st.l, ft.l]).size, 'RSVP top/stage/footer share one column').toBe(1);
-    if (vp.w !== 1440) return;
+    if (vp.w !== 1440) {
+      // PDF reader on the desk, scrolled into the document
+      await page.goto('/');
+      await page.getByTestId('doc').filter({ hasText: /attention/i }).first().click();
+      await expect(page.getByTestId('reader')).toHaveAttribute('data-ready', 'true', { timeout: 60_000 });
+      await page.locator('.pdfv-scroller').evaluate((e) => e.scrollBy(0, 2400));
+      await page.waitForTimeout(1200);
+      await page.screenshot({ path: `${OUT}/${vp.w}-reader-pdf.png` });
+      return;
+    }
     await page.getByTestId('rsvp-close').click();
     await page.keyboard.press('Escape');
     await page.goto('/');
@@ -55,6 +64,9 @@ for (const vp of [{ w: 1440, h: 900 }, { w: 1920, h: 1080 }]) {
       await expect(page.getByTestId('reader')).toHaveAttribute('data-ready', 'true', { timeout: 60_000 });
       await page.waitForTimeout(1200);
       await page.screenshot({ path: `${OUT}/${vp.w}-reader-${theme}.png` });
+      await page.getByTestId('rsvp-open').click();
+      await page.waitForTimeout(800);
+      await page.screenshot({ path: `${OUT}/${vp.w}-rsvp-${theme}.png` });
       await page.goto('/');
     }
   });
@@ -66,4 +78,13 @@ test('mobile keeps the full-bleed library (no desktop frame)', async ({ page }) 
   await expect(page.getByTestId('empty')).toBeVisible();
   expect(await page.locator('.lib-scroll').evaluate((e) => getComputedStyle(e).borderTopWidth)).toBe('0px');
   await expect(page.locator('.lib-footer')).toBeHidden();
+});
+
+test('narrow desktop (1100px) keeps a gutter around the library frame', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await page.goto('/');
+  await expect(page.getByTestId('empty')).toBeVisible();
+  const r = await page.locator('.lib-scroll').evaluate((e) => e.getBoundingClientRect().toJSON());
+  expect(r.left, 'left gutter').toBeGreaterThanOrEqual(16);
+  expect(1100 - r.right, 'right gutter').toBeGreaterThanOrEqual(16);
 });

@@ -321,11 +321,16 @@
 @media (min-width: 960px) {
   /* a lit desk: light pools behind the page instead of a flat void */
   .fmt-epub .reader-view,
-  .pdfv-scroller {
+  .fmt-pdf .reader-view {
     background:
+      radial-gradient(50% 65% at 0% 28%, rgba(139, 108, 255, 0.34), transparent 72%),
+      radial-gradient(50% 65% at 100% 72%, rgba(255, 90, 54, 0.3), transparent 72%),
       linear-gradient(color-mix(in srgb, var(--page-desk) 30%, transparent), color-mix(in srgb, var(--page-desk) 30%, transparent)),
       var(--static-gradient);
-    background-attachment: fixed;
+  }
+  /* the PDF scroller sits on the desk; keep it transparent so scrolling never repaints the gradient */
+  .reader .pdfv-scroller {
+    background: transparent;
   }
 }
 
