@@ -21,7 +21,7 @@ export function HeroCard({ doc }: { doc: DocMeta }) {
       theme={theme}
       snapshot={() => backdropSnapshot(theme)}
       radius={20}
-      tint={theme === 'midnight' ? 0.12 : 0.1}
+      tint={theme === 'midnight' ? 0.18 : 0.14}
       className="hero-shell"
       testId="hero"
     >

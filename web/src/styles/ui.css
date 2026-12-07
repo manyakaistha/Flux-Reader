@@ -38,7 +38,7 @@
   background:
     radial-gradient(70% 80% at 50% 38%, transparent 30%, var(--bg) 100%),
     linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--bg) 70%, transparent) 100%);
-  opacity: 0.8;
+  opacity: 0.45;
 }
 [data-theme='sepia'] .backdrop-scrim,
 [data-theme='paper'] .backdrop-scrim {

@@ -26,6 +26,13 @@ const BACKDROP_PALETTE: Record<Settings['theme'], { base: [string, string, strin
   },
 };
 
+/** Mirrors --shell-bg in tokens.css (read from here, not CSS: during a theme switch the CSS var is stale). */
+const SHELL_TINT: Record<Settings['theme'], string> = {
+  midnight: 'rgba(255, 255, 255, 0.045)',
+  sepia: 'rgba(255, 250, 240, 0.34)',
+  paper: 'rgba(255, 255, 255, 0.4)',
+};
+
 /** Fast offscreen canvas paint of the static theme gradient (avoids html2canvas cloning the DOM). */
 export async function backdropSnapshot(theme: Settings['theme']): Promise<HTMLCanvasElement> {
   const w = Math.max(320, window.innerWidth || 1280);
@@ -55,11 +62,8 @@ export async function backdropSnapshot(theme: Settings['theme']): Promise<HTMLCa
   drawOrb(w * 0.5, h * 1.1, Math.max(w, h) * 0.6, p.g3);
   // On desktop the hero sits inside the library shell, so refract what is actually behind it.
   if (w >= 960) {
-    const shell = getComputedStyle(document.documentElement).getPropertyValue('--shell-bg').trim();
-    if (shell) {
-      ctx.fillStyle = shell;
-      ctx.fillRect(0, 0, w, h);
-    }
+    ctx.fillStyle = SHELL_TINT[theme];
+    ctx.fillRect(0, 0, w, h);
   }
   return canvas;
 }

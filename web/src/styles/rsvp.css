@@ -441,8 +441,7 @@
 @media (min-width: 960px) {
   .rsvp {
     background:
-      radial-gradient(60% 75% at 50% 45%, transparent 0%, color-mix(in srgb, var(--page-bg) 55%, transparent) 100%),
-      linear-gradient(color-mix(in srgb, var(--page-bg) 84%, transparent), color-mix(in srgb, var(--page-bg) 84%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--page-bg) 40%, transparent), color-mix(in srgb, var(--page-bg) 40%, transparent)),
       var(--static-gradient);
   }
   .rsvp-top,
@@ -455,7 +454,9 @@
     padding: 24px 32px;
     border: 1px solid var(--edge);
     border-radius: var(--r-xl);
-    background: color-mix(in srgb, var(--page-bg) 78%, transparent);
-    box-shadow: var(--surface-depth);
+    background: color-mix(in srgb, var(--page-bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--overlay-depth);
   }
 }

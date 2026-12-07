@@ -323,8 +323,7 @@
   .fmt-epub .reader-view,
   .pdfv-scroller {
     background:
-      radial-gradient(60% 75% at 50% 45%, transparent 0%, color-mix(in srgb, var(--page-desk) 55%, transparent) 100%),
-      linear-gradient(color-mix(in srgb, var(--page-desk) 78%, transparent), color-mix(in srgb, var(--page-desk) 78%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--page-desk) 30%, transparent), color-mix(in srgb, var(--page-desk) 30%, transparent)),
       var(--static-gradient);
     background-attachment: fixed;
   }
