@@ -2,14 +2,17 @@
 
 ## Concept
 
-Flux Reader is an RSVP (Rapid Serial Visual Presentation) speed reader where words stream one at a time across a fixed focal axis and each word's Optimal Recognition Point (ORP) letter locks to a coral eye-point.
+Flux Reader is an RSVP (Rapid Serial Visual Presentation) speed reader where words stream continuously across a fixed focal axis and each word's Optimal Recognition Point (ORP) locks to a coral eye-point.
 
-The Flux mark translates that mechanic into a minimal geometric **"F"** constructed on a `64×64` pixel-aligned grid (`4` units = `1px` at `16px`):
+The Flux mark translates that cadence into **Twin Flux Ribbons** constructed on a `64×64` pixel-aligned grid (`4` units = `1px` at `16px`):
 
-- **Geometric "F" Spine & Top Arm**: A solid vertical stem (`x: 12–21`) and forward-beveled top bar (`y: 12–20`) convey forward reading velocity.
-- **Crossbar ORP Notch**: The middle crossbar terminates in a concentric circular cradle (`R = 7.0`) centered at `(38, 32)` around a single coral focal orb (`r = 4.4`).
-- **Vertical Focal Crosshair**: Aligned along `x = 38`, a downward reticle tooth from the top bar and a baseline-aligned lower tick (`y: 39.5–52`) frame the coral focal point, preserving full legibility down to `16×16` px and in single-color shader/monochrome silhouettes.
-- **Wordmark**: `"Flux"` is hand-drawn as pure geometric SVG `<path>` primitives (no `<text>` / system-font dependency) matching the stroke weight and top-arm bevel of the mark.
+- **Twin Smooth Wave Ribbons**: Two parallel, rounded-cap S-wave strokes (`stroke-width: 6.5`) sweep left-to-right with a slight upward momentum, conveying continuous reading flow ("flux").
+- **Coral Crest Orb**: A single `#FF5A36` focal orb (`r = 3.8`) rides cleanly above the leading upper trough at `(43, 17.5)`, bridging the wave motion with RSVP's coral focal point.
+- **Wordmark**: `"Flux"` is hand-drawn as pure geometric SVG `<path>` primitives (no `<text>` / system-font dependency) paired cleanly beside the wave mark.
+
+**Concept Selection (from [`brand/concepts.png`](concepts.png)):**
+We evaluated three wave marks — *Concept A (Twin Flux Ribbons)*, *Concept B (Triple Surge)*, and *Concept C (Sculpted Crest & Current)* — across `256px` down to `16px` and as pure white silhouettes.
+Concept A was chosen because its two bold, well-separated `6.5`-unit ribbons and clear orb gap stay crisp even at `16×16` px (where Concept B crowds vertically and Concept C squeezes the orb), while forming three clean, smooth islands with generous edge contours for the animated `LiquidMetal` shader.
 
 ## Color Palette
 
@@ -38,7 +41,7 @@ The Flux mark translates that mechanic into a minimal geometric **"F"** construc
 ### Web & PWA (`web/public/`)
 
 - `web/public/favicon.svg` — Vector browser favicon (`<link rel="icon" type="image/svg+xml" href="/favicon.svg">`).
-- `web/public/brand/logo-mask.png` — `1024×1024` pure `#FFFFFF` silhouette on fully transparent alpha with ~19% edge padding, consumed by `@paper-design/shaders-react` `LiquidMetal`.
+- `web/public/brand/logo-mask.png` — `256×256` pure `#FFFFFF` silhouette on fully transparent alpha with generous edge padding, consumed by `@paper-design/shaders-react` `LiquidMetal`.
 - `web/public/brand/favicon-32.png` — `32×32` PNG fallback favicon.
 - `web/public/brand/apple-touch-icon.png` — `180×180` opaque full-bleed iOS home-screen icon.
 - `web/public/brand/icon-192.png` — `192×192` squircle web manifest icon (`purpose: "any"`).

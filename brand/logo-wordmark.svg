@@ -1,38 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 64" width="736" height="256" fill="none">
   <defs>
-    <linearGradient id="flux-wm-metal" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+    <linearGradient id="flux-wm-metal" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF"/>
       <stop offset="28%" stop-color="#E2E7F3"/>
       <stop offset="56%" stop-color="#9BA5BE"/>
       <stop offset="82%" stop-color="#CFD6E6"/>
       <stop offset="100%" stop-color="#F1F4FA"/>
     </linearGradient>
-    <linearGradient id="flux-wm-rim" x1="12" y1="12" x2="50" y2="50" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/>
-    </linearGradient>
-    <linearGradient id="flux-wm-tick" x1="36" y1="39.5" x2="40" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E8ECF6"/>
-      <stop offset="50%" stop-color="#A5B0C9"/>
-      <stop offset="100%" stop-color="#DCE2F0"/>
-    </linearGradient>
     <radialGradient id="flux-wm-coral" cx="38%" cy="32%" r="68%">
       <stop offset="0%" stop-color="#FF9475"/>
       <stop offset="48%" stop-color="#FF5A36"/>
       <stop offset="100%" stop-color="#E03D1A"/>
     </radialGradient>
+  
     <linearGradient id="flux-wm-text" x1="69" y1="16" x2="170" y2="48" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#F7F9FD"/>
       <stop offset="55%" stop-color="#E2E7F3"/>
       <stop offset="100%" stop-color="#C6CFE3"/>
     </linearGradient>
   </defs>
-  <!-- Mark -->
-  <path fill="url(#flux-wm-metal)" d="M 14 12 H 51.2 A 1.4 1.4 0 0 1 52.5 13.9 L 50.1 19.1 A 1.5 1.5 0 0 1 48.7 20 H 40 V 22.8 A 2 2 0 0 1 36 22.8 V 20 H 21 V 50 A 2 2 0 0 1 19 52 H 14 A 2 2 0 0 1 12 50 V 14 A 2 2 0 0 1 14 12 Z"/>
-  <path fill="url(#flux-wm-metal)" d="M 19.5 28 H 32.25 A 7 7 0 0 0 32.25 36 H 19.5 Z"/>
-  <path fill="none" stroke="url(#flux-wm-rim)" stroke-width="0.65" stroke-linecap="round" d="M 12.45 49.5 V 14.2 A 1.75 1.75 0 0 1 14.2 12.45 H 50.8"/>
-  <rect x="36" y="39.5" width="4" height="12.5" rx="2" fill="url(#flux-wm-tick)"/>
-  <circle cx="38" cy="32" r="4.4" fill="url(#flux-wm-coral)"/>
+  <!-- Twin Flux Ribbons mark -->
+  <path d="M 12 27.5 C 18 16.5, 26 16.5, 32 25.5 C 38 34.5, 46 34.5, 52 23.5" stroke="url(#flux-wm-metal)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M 12 41.5 C 18 30.5, 26 30.5, 32 39.5 C 38 48.5, 46 48.5, 52 37.5" stroke="url(#flux-wm-metal)" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="43" cy="17.5" r="3.8" fill="url(#flux-wm-coral)"/>
   <!-- Hand-drawn geometric "Flux" wordmark (pure paths) -->
   <g fill="url(#flux-wm-text)">
     <!-- F -->
