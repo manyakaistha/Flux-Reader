@@ -327,10 +327,17 @@ async function flushDeletes(st: SyncState) {
   }
 }
 
+const normalizeSession = (s: ReadingSession): ReadingSession => ({
+  ...s,
+  startedAt: Math.round(s.startedAt),
+  endedAt: Math.round(s.endedAt),
+  words: Math.round(s.words),
+});
+
 async function pushSessionsSince(st: SyncState, since: number) {
   const mine = await local.listSessions(since);
   for (let i = 0; i < mine.length; i += 500) {
-    await api('POST', '/api/sessions', { sessions: mine.slice(i, i + 500) }, { timeoutMs: 30_000 });
+    await api('POST', '/api/sessions', { sessions: mine.slice(i, i + 500).map(normalizeSession) }, { timeoutMs: 30_000 });
   }
   if (mine.length) {
     st.sessionWatermark = mine.reduce((m, s) => Math.max(m, s.startedAt), st.sessionWatermark);
@@ -407,7 +414,8 @@ async function fullSync() {
     const mine = await local.listSessions(0);
     const mineIds = new Set(mine.map((s) => s.id));
     const toPush = mine.filter((s) => !rIds.has(s.id));
-    for (let i = 0; i < toPush.length; i += 500) await api('POST', '/api/sessions', { sessions: toPush.slice(i, i + 500) }, { timeoutMs: 30_000 });
+    for (let i = 0; i < toPush.length; i += 500)
+      await api('POST', '/api/sessions', { sessions: toPush.slice(i, i + 500).map(normalizeSession) }, { timeoutMs: 30_000 });
     for (const s of rs) {
       if (mineIds.has(s.id)) continue;
       await local.addSession(s, { silent: true });

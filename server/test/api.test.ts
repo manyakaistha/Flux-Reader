@@ -358,12 +358,13 @@ describe('library, scoping, uploads', () => {
     await c.json('PUT', `/api/docs/${id}`, meta(id));
     const s1 = { id: 'sess-0000001', docId: id, startedAt: 100, endedAt: 200, words: 50, mode: 'rsvp', wpm: 300 };
     const s2 = { id: 'sess-0000002', docId: id, startedAt: 300, endedAt: 400, words: 70, mode: 'page' };
+    const sFrac = { id: 'sess-0000003', docId: id, startedAt: 450.4, endedAt: 500.6, words: 11, mode: 'rsvp', wpm: 350 };
     await c.json('POST', '/api/sessions', [s1]);
-    const r = await c.json('POST', '/api/sessions', { sessions: [s1, s2, { id: 'bad' }] });
-    assert.deepEqual(r.body, { accepted: 2, rejected: 1 });
+    const r = await c.json('POST', '/api/sessions', { sessions: [s1, s2, sFrac, { id: 'bad' }, { id: 'sess-neg-1', docId: id, startedAt: -1, endedAt: 2, words: 1, mode: 'rsvp' }] });
+    assert.deepEqual(r.body, { accepted: 3, rejected: 2 });
     const got = (await c.json('GET', '/api/sessions')).body.sessions;
-    assert.deepEqual(got, [s1, s2]);
-    assert.deepEqual((await c.json('GET', '/api/sessions?since=250')).body.sessions, [s2]);
+    assert.deepEqual(got, [s1, s2, { ...sFrac, startedAt: 450, endedAt: 501 }]);
+    assert.deepEqual((await c.json('GET', '/api/sessions?since=250')).body.sessions, [s2, { ...sFrac, startedAt: 450, endedAt: 501 }]);
     await c.json('DELETE', `/api/docs/${id}`);
     assert.deepEqual((await c.json('GET', '/api/sessions')).body.sessions, [], 'deleting a doc removes its sessions');
     assert.equal((await c.json('POST', '/api/sessions', [s1])).body.accepted, 0, 'no sessions for tombstoned docs');

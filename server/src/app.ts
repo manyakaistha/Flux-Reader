@@ -47,6 +47,7 @@ interface DocRow {
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isInt = (v: unknown, min = 0): v is number => isNum(v) && Number.isInteger(v) && v >= min && v <= Number.MAX_SAFE_INTEGER;
+const isTimestamp = (v: unknown): v is number => isNum(v) && v >= 0 && v <= Number.MAX_SAFE_INTEGER;
 const isStr = (v: unknown, max: number): v is string => typeof v === 'string' && v.length <= max;
 
 async function readJson(req: IncomingMessage, limit = JSON_LIMIT): Promise<unknown> {
@@ -105,10 +106,12 @@ function docOut(r: DocRow) {
 function validSession(s: unknown) {
   if (!isObj(s)) return null;
   if (!isStr(s.id, 64) || !ID_RE.test(s.id as string) || !isStr(s.docId, 64) || !ID_RE.test(s.docId as string)) return null;
-  if (!isInt(s.startedAt) || !isInt(s.endedAt) || !isInt(s.words)) return null;
+  if (!isTimestamp(s.startedAt) || !isTimestamp(s.endedAt) || !isInt(s.words)) return null;
   if (s.mode !== 'rsvp' && s.mode !== 'page') return null;
   if (s.wpm !== undefined && !isNum(s.wpm)) return null;
-  const out: Record<string, unknown> = { id: s.id, docId: s.docId, startedAt: s.startedAt, endedAt: s.endedAt, words: s.words, mode: s.mode };
+  const startedAt = Math.round(s.startedAt);
+  const endedAt = Math.round(s.endedAt);
+  const out: Record<string, unknown> = { id: s.id, docId: s.docId, startedAt, endedAt, words: s.words, mode: s.mode };
   if (s.wpm !== undefined) out.wpm = s.wpm;
   return out as { id: string; docId: string; startedAt: number };
 }
