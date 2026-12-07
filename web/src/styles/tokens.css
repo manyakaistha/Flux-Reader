@@ -80,7 +80,7 @@
   --page-bg: #10131d;
   --page-fg: #e9eaf0;
   --page-desk: #0b0d14;
-  --grain-opacity: 0.2;
+  --grain-opacity: 0.42;
   --grain-blend: overlay;
   --static-gradient:
     radial-gradient(120% 70% at 85% -10%, rgba(255, 90, 54, 0.55), transparent 55%),
@@ -132,7 +132,7 @@
   --page-bg: #f4ead8;
   --page-fg: #3a2d1f;
   --page-desk: #e7d9c1;
-  --grain-opacity: 0.28;
+  --grain-opacity: 0.36;
   --grain-blend: multiply;
   --static-gradient:
     radial-gradient(110% 70% at 90% -10%, rgba(255, 130, 80, 0.45), transparent 55%),
@@ -183,7 +183,7 @@
   --page-bg: #fbfaf6;
   --page-fg: #17181d;
   --page-desk: #e9e7e1;
-  --grain-opacity: 0.22;
+  --grain-opacity: 0.32;
   --grain-blend: multiply;
   --static-gradient:
     radial-gradient(110% 70% at 95% -10%, rgba(255, 120, 90, 0.38), transparent 55%),
