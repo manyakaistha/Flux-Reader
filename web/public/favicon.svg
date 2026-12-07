@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="fav-bg" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D14"/>
+      <stop offset="52%" stop-color="#161B2E"/>
+      <stop offset="100%" stop-color="#261C38"/>
+    </linearGradient>
+    <radialGradient id="fav-glow" cx="68%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#4B2B72" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#261C38" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fav-coral-aura" cx="60%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#FF5A36" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF5A36" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fav-metal" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#E4E9F5"/>
+      <stop offset="75%" stop-color="#A5B0C7"/>
+      <stop offset="100%" stop-color="#DDE3F2"/>
+    </linearGradient>
+    <radialGradient id="fav-coral" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FF9475"/>
+      <stop offset="48%" stop-color="#FF5A36"/>
+      <stop offset="100%" stop-color="#E03D1A"/>
+    </radialGradient>
+  </defs>
+  <!-- Deep obsidian-indigo-plum rounded tile -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#fav-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#fav-glow)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#fav-coral-aura)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <!-- Pixel-grid aligned F mark + ORP crosshair -->
+  <path fill="url(#fav-metal)" d="M 14 12 H 51.2 A 1.4 1.4 0 0 1 52.5 13.9 L 50.1 19.1 A 1.5 1.5 0 0 1 48.7 20 H 40 V 22.8 A 2 2 0 0 1 36 22.8 V 20 H 21 V 50 A 2 2 0 0 1 19 52 H 14 A 2 2 0 0 1 12 50 V 14 A 2 2 0 0 1 14 12 Z"/>
+  <path fill="url(#fav-metal)" d="M 19.5 28 H 32.25 A 7 7 0 0 0 32.25 36 H 19.5 Z"/>
+  <rect x="36" y="39.5" width="4" height="12.5" rx="2" fill="#D5DCEB"/>
+  <circle cx="38" cy="32" r="4.5" fill="url(#fav-coral)"/>
+</svg>
