@@ -12,12 +12,22 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@paper-design/shaders-react": "^0.0.84",
+    "@react-three/fiber": "^9.8.2",
+    "@shadergradient/react": "^2.4.20",
     "epubjs": "^0.3.93",
+    "html2canvas": "^1.4.1",
     "idb": "^8.0.4",
     "jszip": "^3.10.2",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "three": "^0.187.0",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
@@ -25,6 +35,7 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
