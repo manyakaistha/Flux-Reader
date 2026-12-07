@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { extract } from '../../lib/import';
 import { local, type StoredExtract } from '../../lib/storage/local';
+import { ensureFile } from '../../lib/sync/account';
 import { EXTRACT_VERSION, type DocMeta } from '../../lib/types';
 
 export interface LoadedDoc {
@@ -21,7 +22,7 @@ export function useDocument(id: string) {
     setError(null);
     (async () => {
       const meta = await local.getDoc(id);
-      const blob = await local.getFile(id);
+      const blob = (await local.getFile(id)) ?? (await ensureFile(id));
       if (!meta || !blob) throw new Error('This document is no longer in your library.');
       const data = await blob.arrayBuffer();
       let x = await local.getExtract(id);
