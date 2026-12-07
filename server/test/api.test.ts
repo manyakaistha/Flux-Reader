@@ -210,6 +210,7 @@ describe('library, scoping, uploads', () => {
     const dl = await c.req('GET', `/api/docs/${id}/file`);
     assert.equal(dl.status, 200);
     assert.equal(dl.headers.get('content-type'), 'application/epub+zip');
+    assert.equal(dl.headers.get('content-security-policy'), "default-src 'none'; sandbox");
     assert.equal(dl.headers.get('x-content-type-options'), 'nosniff');
     assert.ok(Buffer.from(await dl.arrayBuffer()).equals(EPUB));
 
@@ -299,7 +300,10 @@ describe('library, scoping, uploads', () => {
     // failed uploads leave no temp files and don't clobber the existing file
     const dir = join(h.app.config.dataDir, 'files', account.id);
     assert.deepEqual(readdirSync(dir).filter((f) => f.startsWith('.tmp-')), []);
-    assert.equal((await c.req('GET', '/api/docs/doc-val-pdf-1/file')).status, 200);
+    const pdfDl = await c.req('GET', '/api/docs/doc-val-pdf-1/file');
+    assert.equal(pdfDl.status, 200);
+    assert.equal(pdfDl.headers.get('content-type'), 'application/pdf');
+    assert.ok(Buffer.from(await pdfDl.arrayBuffer()).equals(PDF));
 
     // size cap (5 MB): header-declared and streamed
     const big = Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(5 * 1024 * 1024 + 10, 0x20)]);

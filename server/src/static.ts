@@ -60,6 +60,7 @@ export function createStaticHandler(webDir: string) {
       let gz = gzCache.get(key);
       if (!gz) {
         gz = gzipSync(await readFile(path));
+        if (gzCache.size >= 200) gzCache.clear();
         gzCache.set(key, gz);
       }
       headers['Content-Encoding'] = 'gzip';

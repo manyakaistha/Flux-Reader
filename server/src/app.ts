@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto';
-import { createReadStream, createWriteStream } from 'node:fs';
-import { mkdir, rename, rm, stat } from 'node:fs/promises';
+import { createReadStream, createWriteStream, renameSync } from 'node:fs';
+import { mkdir, rm, stat } from 'node:fs/promises';
 import type { IncomingMessage } from 'node:http';
 import { join } from 'node:path';
 import { Readable, Transform } from 'node:stream';
@@ -203,7 +203,8 @@ export function createApp(config: Config): FluxApp {
       return 'unknown';
     }
   };
-  const isHttps = (c: Ctx) => (c.req.header('x-forwarded-proto') ?? '').split(',')[0].trim() === 'https' || c.req.url.startsWith('https:');
+  const isHttps = (c: Ctx) =>
+    (c.req.header('x-forwarded-proto') ?? '').split(',')[0].trim().toLowerCase() === 'https' || c.req.url.startsWith('https:');
 
   const setSessionCookie = (c: Ctx, token: string, expiresAt: number) =>
     setCookie(c, COOKIE, token, {
@@ -258,12 +259,12 @@ export function createApp(config: Config): FluxApp {
       if (c.req.header('x-flux') !== '1') return c.json({ error: 'csrf', message: 'Missing X-Flux header' }, 403);
       const origin = c.req.header('origin');
       if (origin) {
-        const host = c.req.header('x-forwarded-host') ?? c.req.header('host');
+        const host = (c.req.header('x-forwarded-host') ?? c.req.header('host') ?? '').split(',')[0].trim();
         let oh = '';
         try {
           oh = new URL(origin).host;
         } catch {}
-        if (oh !== host) return c.json({ error: 'csrf', message: 'Cross-origin request blocked' }, 403);
+        if (!host || oh !== host) return c.json({ error: 'csrf', message: 'Cross-origin request blocked' }, 403);
       }
     }
     await next();
@@ -347,7 +348,7 @@ export function createApp(config: Config): FluxApp {
   app.post('/api/auth/logout', (c) => {
     const token = getCookie(c, COOKIE);
     if (token && token.length <= 128) q.deleteAuth.run(hashToken(token));
-    deleteCookie(c, COOKIE, { path: '/' });
+    deleteCookie(c, COOKIE, { path: '/', httpOnly: true, sameSite: 'Lax', secure: isHttps(c) });
     return c.json({ ok: true });
   });
 
@@ -491,10 +492,14 @@ export function createApp(config: Config): FluxApp {
         ws.on('finish', resolve);
         incoming.pipe(gate).pipe(ws);
       });
-      const stillThere = getDoc(userId, id);
-      if (!stillThere || stillThere.deleted_at != null) throw new HttpError(410, 'deleted');
-      await rename(tmp, filePath(userId, id));
-      q.setFile.run(size, userId, id);
+      tx(() => {
+        const stillThere = getDoc(userId, id);
+        if (!stillThere || stillThere.deleted_at != null) throw new HttpError(410, 'deleted');
+        const usedNow = (q.used.get(userId, id) as { n: number }).n;
+        if (usedNow + size > config.userQuotaBytes) throw new HttpError(413, 'quota_exceeded', 'Storage quota exceeded.');
+        renameSync(tmp, filePath(userId, id));
+        q.setFile.run(size, userId, id);
+      });
     } catch (e) {
       await rm(tmp, { force: true });
       if (e instanceof HttpError) throw e;

@@ -1,6 +1,13 @@
-# Render Blueprint. NOTE: persistent disks require a PAID instance type (starter or above); on the free
-# plan the filesystem is ephemeral and every deploy/restart wipes accounts and files. A disk also
-# disables zero-downtime deploys and limits the service to ONE instance (no horizontal scaling).
+# Render Blueprint. Persistent disk limits (per Render docs):
+# - Paid plan required (starter or above): persistent disks cannot be attached to Free instances; on
+#   Free, the filesystem is ephemeral and every restart/deploy wipes accounts and uploaded files.
+# - Disables zero-downtime deploys: Render stops the old instance before starting the new one to avoid
+#   concurrent writes, causing a few seconds of downtime per deploy.
+# - Single instance only: services with a disk cannot scale horizontally (numInstances = 1).
+# - Only files under mountPath (/data) persist; everything else on the container filesystem is ephemeral.
+# - sizeGB can be increased later, but cannot be decreased once created.
+# - Render takes automatic daily snapshots (retained 7 days in the same region), though restoring a
+#   live SQLite WAL file from a snapshot without stopping/checkpointing risks corruption.
 services:
   - type: web
     name: flux-reader
