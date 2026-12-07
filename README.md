@@ -71,7 +71,7 @@ cd server && npm install && npm run dev              # optional: accounts API on
 Tests:
 
 ```sh
-cd web && npm run typecheck && npm run test:e2e      # Playwright: import, RSVP ↔ page sync, screenshots
+cd web && npm run typecheck && npm run test:e2e      # Playwright: import, RSVP ↔ page sync, deep-position sweep, effects, screenshots
 cd server && npm test                                # API, auth and per-user isolation
 FLUX_URL=http://localhost:8080 npm run test:e2e:account   # (in web/) account flow against a running server
 ```
