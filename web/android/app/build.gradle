@@ -1,0 +1,75 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+// ---- Release signing (secrets live OUTSIDE the repo) -------------------------------------------
+// Source order: env vars FLUX_KEYSTORE_FILE / FLUX_KEYSTORE_PASSWORD / FLUX_KEY_ALIAS / FLUX_KEY_PASSWORD,
+// else ~/.flux-release/keystore.properties (storeFile, storePassword, keyAlias, keyPassword).
+def fluxKeys = new Properties()
+def fluxKeyFile = new File(System.getProperty('user.home'), '.flux-release/keystore.properties')
+if (fluxKeyFile.exists()) fluxKeyFile.withInputStream { fluxKeys.load(it) }
+def fluxKey = { String env, String prop -> System.getenv(env) ?: fluxKeys.getProperty(prop) }
+def fluxStoreFile = fluxKey('FLUX_KEYSTORE_FILE', 'storeFile')
+
+android {
+    namespace = "com.anonymous.rsvp_doc_reader_final"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.anonymous.rsvp_doc_reader_final"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode 2000
+        versionName "2.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (fluxStoreFile) {
+            release {
+                storeFile file(fluxStoreFile)
+                storePassword fluxKey('FLUX_KEYSTORE_PASSWORD', 'storePassword')
+                keyAlias fluxKey('FLUX_KEY_ALIAS', 'keyAlias')
+                keyPassword fluxKey('FLUX_KEY_PASSWORD', 'keyPassword')
+            }
+        } else {
+            logger.warn('Flux: no release keystore found (~/.flux-release/keystore.properties or FLUX_KEYSTORE_* env); release APK will be UNSIGNED')
+        }
+    }
+    buildTypes {
+        release {
+            if (fluxStoreFile) signingConfig signingConfigs.release
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
