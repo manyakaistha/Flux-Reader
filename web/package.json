@@ -9,9 +9,13 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test:e2e": "sh e2e/fetch-fixtures.sh && playwright test",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "android:sync": "npm run build && cap sync android",
+    "android:apk": "npm run android:sync && sh android/scripts/build-apk.sh"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
     "epubjs": "^0.3.93",
     "idb": "^8.0.4",
     "jszip": "^3.10.2",
@@ -21,6 +25,8 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/cli": "^9.1.0",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
