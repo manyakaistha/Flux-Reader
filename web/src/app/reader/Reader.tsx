@@ -264,7 +264,7 @@ function ReaderLoaded({ doc, startRsvp }: { doc: LoadedDoc; startRsvp?: boolean 
           <div className="rp-labels">
             <span className="rp-chapter">{chapter.title ?? 'Progress'}</span>
             <span className="rp-meta">
-              <strong>{pct}%</strong> · {formatDuration(toc.length ? chapterLeft : left)} left{toc.length ? ' in chapter' : ''}
+              <strong>{pct}%</strong> · {formatDuration(chapter.title ? chapterLeft : left)} left{chapter.title ? ' in chapter' : ''}
             </span>
           </div>
           <div className="rp-track">

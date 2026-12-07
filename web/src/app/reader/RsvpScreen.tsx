@@ -199,8 +199,8 @@ export function RsvpScreen({
           <div className="rsvp-meta">
             <span className="rsvp-chapter">{chapter.title ?? 'Reading progress'}</span>
             <span className="rsvp-time">
-              <strong>{pct}%</strong> · {formatDuration(toc.length ? chapterLeft : bookLeft)} left
-              {toc.length ? ' in chapter' : ''}
+              <strong>{pct}%</strong> · {formatDuration(chapter.title ? chapterLeft : bookLeft)} left
+              {chapter.title ? ' in chapter' : ''}
             </span>
           </div>
           <div className="rsvp-scrub-wrap">
