@@ -1,5 +1,7 @@
-import * as pdfjs from 'pdfjs-dist';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+// Legacy build (pdf.js 4): the modern builds call JS APIs (Math.sumPrecise, Map#getOrInsertComputed,
+// Promise.withResolvers) that many Android System WebViews don't have yet.
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
+import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 
 // Bundled locally: works offline in the Android shell.
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
