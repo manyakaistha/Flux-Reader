@@ -52,6 +52,7 @@
 .logo-mark > svg,
 .logo-mark > div {
   display: block;
+  grid-area: 1 / 1;
 }
 .logo-orb {
   position: absolute;

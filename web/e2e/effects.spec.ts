@@ -18,7 +18,27 @@ test('library effects render live canvases with no console errors', async ({ pag
   page.on('pageerror', (e) => errors.push(String(e)));
 
   await page.goto('/');
-  await page.waitForTimeout(4000);
+  // The brand mark must show the F right away (not just the orb) while the shader warms up.
+  await page.getByTestId('empty').waitFor();
+  await page.waitForTimeout(800);
+  const shot = await page.locator('.empty-mark .logo-mark').screenshot();
+  const lightPx = await page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${b64}`;
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = img.width;
+    c.height = img.height;
+    const ctx = c.getContext('2d')!;
+    ctx.drawImage(img, 0, 0);
+    const d = ctx.getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 150 && d[i + 1] > 150 && d[i + 2] > 150) n++; // silver, not coral
+    return n / (d.length / 4);
+  }, shot.toString('base64'));
+  console.log('[effects] early mark light-pixel share', lightPx.toFixed(3));
+  expect(lightPx, 'F silhouette visible 0.8s after load').toBeGreaterThan(0.05);
+  await page.waitForTimeout(3200);
 
   const report = await page.evaluate(() => {
     const canvases = [...document.querySelectorAll('canvas')].map((c) => {

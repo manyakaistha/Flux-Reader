@@ -11,6 +11,18 @@
   padding: calc(12px + var(--safe-top)) 14px calc(16px + var(--safe-bottom));
   animation: fade-in 0.24s var(--ease-out) both;
 }
+/* soft film grain behind the RSVP content (the .rsvp stacking context keeps it under every child) */
+.rsvp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain);
+  background-size: 240px;
+  opacity: calc(var(--grain-opacity) * 0.5);
+  mix-blend-mode: var(--grain-blend);
+  pointer-events: none;
+}
 
 @media (min-width: 720px) {
   .rsvp {

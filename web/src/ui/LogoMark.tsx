@@ -16,6 +16,8 @@ export function LogoMark({ size = 40, animate = true, className = '' }: { size?:
     <span className={`logo-mark ${className}`} style={{ width: size, height: size }} aria-hidden="true">
       {fx ? (
         <>
+          {/* static mark underneath: visible until the shader has processed the mask, then covered */}
+          <StaticMark light={light} size={size} />
           <LiquidMetal
             image={MASK}
             width={size}
