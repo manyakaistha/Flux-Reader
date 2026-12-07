@@ -59,7 +59,7 @@ export function SettingsSheet() {
     <Sheet open={settingsOpen} onClose={() => openSettings(false)} title="Settings" testId="settings-sheet">
       <div className="settings-stack">
         <section className="settings-group">
-          <h3 className="eyebrow">Appearance</h3>
+          <h3 className="settings-heading">Appearance</h3>
           <div className="settings-card">
             <div className="setting-col">
               <span className="setting-label">Theme</span>
@@ -91,7 +91,7 @@ export function SettingsSheet() {
         </section>
 
         <section className="settings-group">
-          <h3 className="eyebrow">RSVP Reader</h3>
+          <h3 className="settings-heading">RSVP reader</h3>
           <div className="settings-card">
             <div className="rsvp-preview" aria-hidden="true">
               <span className="rsvp-preview-tick top" />
@@ -174,7 +174,7 @@ export function SettingsSheet() {
         </section>
 
         <section className="settings-group">
-          <h3 className="eyebrow">Daily Goal</h3>
+          <h3 className="settings-heading">Daily goal</h3>
           <div className="settings-card">
             <div className="setting-col">
               <div className="setting-head">
@@ -195,7 +195,7 @@ export function SettingsSheet() {
         </section>
 
         <section className="settings-group" data-testid="account-section">
-          <h3 className="eyebrow">Library & Sync</h3>
+          <h3 className="settings-heading">Library &amp; sync</h3>
           <div className="settings-card">
             {!avail ? (
               <div className="account-local">
@@ -239,7 +239,7 @@ function AccountSignedIn({ email, name, status }: { email: string; name?: string
       </div>
       <div className="account-actions">
         <button
-          className="btn btn-ghost btn-sm"
+          className="btn btn-secondary btn-sm"
           disabled={busy || status.state === 'syncing'}
           onClick={async () => {
             haptic();
@@ -257,7 +257,7 @@ function AccountSignedIn({ email, name, status }: { email: string; name?: string
           <Icon name="refresh" size={16} /> Sync now
         </button>
         <button
-          className="btn btn-ghost btn-sm"
+          className="btn btn-secondary btn-sm"
           disabled={busy}
           onClick={async () => {
             haptic();
