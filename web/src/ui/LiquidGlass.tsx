@@ -53,6 +53,14 @@ export async function backdropSnapshot(theme: Settings['theme']): Promise<HTMLCa
   drawOrb(w * 0.85, -h * 0.1, Math.max(w, h) * 0.75, p.g1);
   drawOrb(-w * 0.1, h * 0.2, Math.max(w, h) * 0.65, p.g2);
   drawOrb(w * 0.5, h * 1.1, Math.max(w, h) * 0.6, p.g3);
+  // On desktop the hero sits inside the library shell, so refract what is actually behind it.
+  if (w >= 960) {
+    const shell = getComputedStyle(document.documentElement).getPropertyValue('--shell-bg').trim();
+    if (shell) {
+      ctx.fillStyle = shell;
+      ctx.fillRect(0, 0, w, h);
+    }
+  }
   return canvas;
 }
 

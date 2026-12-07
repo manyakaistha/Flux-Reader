@@ -81,7 +81,7 @@
   position: fixed;
   left: 50%;
   z-index: 20;
-  width: min(760px, calc(100vw - 24px));
+  width: min(780px, calc(100vw - 24px)); /* = EPUB sheet width, so chrome and page share edges */
   background: var(--glass-strong);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   backdrop-filter: blur(20px) saturate(140%);
@@ -317,6 +317,17 @@
 }
 .fmt-epub .reader-view {
   background: var(--page-desk);
+}
+@media (min-width: 960px) {
+  /* a lit desk: light pools behind the page instead of a flat void */
+  .fmt-epub .reader-view,
+  .pdfv-scroller {
+    background:
+      radial-gradient(60% 75% at 50% 45%, transparent 0%, color-mix(in srgb, var(--page-desk) 55%, transparent) 100%),
+      linear-gradient(color-mix(in srgb, var(--page-desk) 78%, transparent), color-mix(in srgb, var(--page-desk) 78%, transparent)),
+      var(--static-gradient);
+    background-attachment: fixed;
+  }
 }
 
 /* ---------- PDF view ---------- */

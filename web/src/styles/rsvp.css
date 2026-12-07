@@ -436,3 +436,26 @@
     box-shadow: none;
   }
 }
+
+/* ---------- desktop: one shared column, stage housed in a card on a lit desk ---------- */
+@media (min-width: 960px) {
+  .rsvp {
+    background:
+      radial-gradient(60% 75% at 50% 45%, transparent 0%, color-mix(in srgb, var(--page-bg) 55%, transparent) 100%),
+      linear-gradient(color-mix(in srgb, var(--page-bg) 84%, transparent), color-mix(in srgb, var(--page-bg) 84%, transparent)),
+      var(--static-gradient);
+  }
+  .rsvp-top,
+  .rsvp-stage,
+  .rsvp-footer {
+    max-width: 720px;
+  }
+  .rsvp-stage {
+    margin: 20px auto;
+    padding: 24px 32px;
+    border: 1px solid var(--edge);
+    border-radius: var(--r-xl);
+    background: color-mix(in srgb, var(--page-bg) 78%, transparent);
+    box-shadow: var(--surface-depth);
+  }
+}

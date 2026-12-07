@@ -29,12 +29,12 @@ export default function ShaderBackground({ theme }: { theme: Settings['theme'] }
         uDensity={1.25}
         uFrequency={5.5}
         uAmplitude={1}
-        positionX={-1.2}
+        positionX={0}
         positionY={0}
         positionZ={0}
         rotationX={0}
         rotationY={10}
-        rotationZ={50}
+        rotationZ={20}
         color1={c.c1}
         color2={c.c2}
         color3={c.c3}
