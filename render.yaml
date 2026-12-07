@@ -1,0 +1,33 @@
+# Render Blueprint. Persistent disk limits (per Render docs):
+# - Paid plan required (starter or above): persistent disks cannot be attached to Free instances; on
+#   Free, the filesystem is ephemeral and every restart/deploy wipes accounts and uploaded files.
+# - Disables zero-downtime deploys: Render stops the old instance before starting the new one to avoid
+#   concurrent writes, causing a few seconds of downtime per deploy.
+# - Single instance only: services with a disk cannot scale horizontally (numInstances = 1).
+# - Only files under mountPath (/data) persist; everything else on the container filesystem is ephemeral.
+# - sizeGB can be increased later, but cannot be decreased once created.
+# - Render takes automatic daily snapshots (retained 7 days in the same region), though restoring a
+#   live SQLite WAL file from a snapshot without stopping/checkpointing risks corruption.
+services:
+  - type: web
+    name: flux-reader
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: false
+    disk:
+      name: flux-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: TRUST_PROXY # Render terminates TLS; rate limiting uses the proxy-reported client IP
+        value: "1"
+      - key: MAX_UPLOAD_MB
+        value: "200"
+      - key: USER_QUOTA_MB
+        value: "1024"
+      - key: ALLOW_SIGNUP
+        value: "true"

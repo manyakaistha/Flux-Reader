@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test:e2e": "sh e2e/fetch-fixtures.sh && playwright test",
+    "test:e2e:account": "FLUX_URL=${FLUX_URL:-http://localhost:8080} playwright test e2e/account.spec.ts",
     "typecheck": "tsc -b"
   },
   "dependencies": {
