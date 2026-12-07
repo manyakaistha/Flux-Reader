@@ -81,7 +81,7 @@ export async function createPdfView(opts: DocViewOptions): Promise<DocViewHandle
       canvas.height = Math.floor(viewport.height * dpr);
       canvas.style.width = `${Math.floor(viewport.width)}px`;
       canvas.style.height = `${Math.floor(viewport.height)}px`;
-      const task = page.render({ canvas, viewport, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined });
+      const task = page.render({ canvasContext: canvas.getContext('2d')!, viewport, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined });
       s.task = task;
       s.textHost.replaceChildren();
       const textLayer = new pdfjs.TextLayer({
