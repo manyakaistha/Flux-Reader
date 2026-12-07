@@ -58,6 +58,8 @@
   --success: #5fd39a;
   --glass-tint: rgba(18, 22, 36, 0.72);
   --glass-strong: rgba(16, 20, 34, 0.92);
+  --shell-bg: rgba(255, 255, 255, 0.045);
+  --shell-bar: rgba(255, 255, 255, 0.06);
   --glass-border: rgba(255, 255, 255, 0.12);
   --glass-hi: rgba(255, 255, 255, 0.09);
   --edge: rgba(255, 255, 255, 0.12);
@@ -110,6 +112,8 @@
   --success: #2f7a4f;
   --glass-tint: rgba(251, 245, 234, 0.78);
   --glass-strong: rgba(251, 245, 234, 0.95);
+  --shell-bg: rgba(255, 250, 240, 0.34);
+  --shell-bar: rgba(255, 252, 245, 0.5);
   --glass-border: rgba(90, 60, 30, 0.16);
   --glass-hi: rgba(255, 255, 255, 0.75);
   --edge: rgba(90, 60, 30, 0.16);
@@ -161,6 +165,8 @@
   --success: #227a4b;
   --glass-tint: rgba(255, 255, 255, 0.8);
   --glass-strong: rgba(255, 255, 255, 0.95);
+  --shell-bg: rgba(255, 255, 255, 0.4);
+  --shell-bar: rgba(255, 255, 255, 0.58);
   --glass-border: rgba(25, 20, 50, 0.12);
   --glass-hi: rgba(255, 255, 255, 0.9);
   --edge: rgba(25, 20, 50, 0.12);

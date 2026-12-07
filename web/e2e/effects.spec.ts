@@ -18,7 +18,7 @@ test('library effects render live canvases with no console errors', async ({ pag
   page.on('pageerror', (e) => errors.push(String(e)));
 
   await page.goto('/');
-  // The brand mark must show the F right away (not just the orb) while the shader warms up.
+  // The brand mark must show the wave silhouette right away (not just the orb) while the shader warms up.
   await page.getByTestId('empty').waitFor();
   await page.waitForTimeout(800);
   const shot = await page.locator('.empty-mark .logo-mark').screenshot();
@@ -37,7 +37,7 @@ test('library effects render live canvases with no console errors', async ({ pag
     return n / (d.length / 4);
   }, shot.toString('base64'));
   console.log('[effects] early mark light-pixel share', lightPx.toFixed(3));
-  expect(lightPx, 'F silhouette visible 0.8s after load').toBeGreaterThan(0.05);
+  expect(lightPx, 'wave silhouette visible 0.8s after load').toBeGreaterThan(0.03);
   await page.waitForTimeout(3200);
 
   const report = await page.evaluate(() => {

@@ -187,6 +187,13 @@ export function Library() {
             </section>
           </>
         )}
+
+        <footer className="lib-footer" aria-label="Library status">
+          <span>
+            <b>Flux</b> · {docs.length} {docs.length === 1 ? 'book' : 'books'}
+          </span>
+          <span>Drop a PDF or EPUB anywhere to import</span>
+        </footer>
       </div>
 
       {dragging && (
