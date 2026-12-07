@@ -30,7 +30,7 @@ but keep the assertions).
 - `web/src/lib/sync/account.ts` — account/sync API the UI uses (stub now; server workstream implements).
 - `web/src/lib/import.ts` — `importFile(file, onProgress)`; format by magic bytes, never MIME.
 
-## Council decisions (features for this release)
+## Product decisions (features for this release)
 KEEP: (A) tap any word in page view → "Read from here" starts RSVP there; (G) smart pacing +
 sentence rewind; (C) table of contents + chapter progress + time-left; (F) keyboard shortcuts on web
 (space, ←/→ sentence, ↑/↓ WPM, Esc) + tap/swipe on mobile; (H) reader themes midnight/sepia/paper and
@@ -38,7 +38,7 @@ RSVP font/size; plus a "Continue reading" hero card and lightweight stats (today
 day streak, avg WPM) derived from `sessions`.
 CUT this release: bookmarks/highlights, full-text search, URL import, PWA offline install, reminders.
 
-## Design rules (from the council)
+## Design rules
 - Glass is for chrome only (bars, docks, sheets, cards in the library). Reading text never sits on
   animated or refractive layers: page view and RSVP use opaque theme surfaces with WCAG AA contrast.
 - Animated shaders (shadergradient background, liquid-metal logo) pause/unmount while reading or
@@ -50,7 +50,7 @@ CUT this release: bookmarks/highlights, full-text search, URL import, PWA offlin
   so use it only on a few hero floating elements over static backdrops, with a CSS backdrop-filter fallback).
 - All fonts and assets bundled locally (the Android app must work offline).
 
-## Ownership (parallel workers write ONLY their paths; the orchestrator merges)
+## Module ownership
 | Workstream | Owns |
 |---|---|
 | UI / design system | `web/src/app/**`, `web/src/ui/**`, `web/src/styles/**`, `web/src/vendor/**`, `web/index.html`, `web/public/fonts/**`, `web/e2e/**` (test ids), `web/src/lib/views/*` (theming/visual only), `web/src/lib/stats.ts` |
@@ -58,5 +58,5 @@ CUT this release: bookmarks/highlights, full-text search, URL import, PWA offlin
 | Brand (logo, icons) | `brand/**`, `web/public/brand/**`, `web/public/favicon.svg` |
 | Android shell | `web/android/**`, `web/capacitor.config.ts`, `web/src/lib/platform.ts` |
 
-Dependencies: add what you need to `web/package.json` (or `server/package.json`); the orchestrator
-resolves merge conflicts there. Keep the Android `applicationId` = `com.anonymous.rsvp_doc_reader_final`.
+Dependencies: add what you need to `web/package.json` (or `server/package.json`) and resolve
+lockfile conflicts on merge. Keep the Android `applicationId` = `com.anonymous.rsvp_doc_reader_final`.

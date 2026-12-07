@@ -1,18 +1,18 @@
 # Flux Reader v2 Polish Spec
 
-Visual polish spec for Flux Reader (`web/src`). Colors, themes (`midnight`, `sepia`, `paper`), and `--accent` (`#ff5a36`) stay intact; this spec replaces glowing AI-styled chrome, bloated radii, and muddy glass with crisp borders, light-source bevels, and clear control hierarchy learned from `amber-computer`.
+Visual polish spec for Flux Reader (`web/src`). Colors, themes (`midnight`, `sepia`, `paper`), and `--accent` (`#ff5a36`) stay intact; this spec replaces generic glowing chrome, bloated radii, and muddy glass with crisp borders, light-source bevels, and clear control hierarchy learned from `amber-computer`.
 
 ---
 
 ## 1. Principles Borrowed from `amber-computer`
 
-- **Single upper-left light source & physical differentiation** (`apps/mission_control/src/design.css:54-77`, `.claude/skills/black-glass-workspaces/references/design-language.md:5-7`): Every raised element combines a `1px solid` edge, a `1px` top inset highlight (`--bevel`), and a tight grounding shadow. Never use wide colored neon halos.
+- **Single upper-left light source & physical differentiation** (`apps/mission_control/src/design.css:54-77`, `design-language.md:5-7`): Every raised element combines a `1px solid` edge, a `1px` top inset highlight (`--bevel`), and a tight grounding shadow. Never use wide colored neon halos.
 - **Raised vs. recessed polarity** (`design.css:59-76`, `chat.css:26-39`): Inputs, tracks, and wells sit recessed (`--recess` top-inset shadow on `--field`). Actionable buttons, cards, and active segment thumbs sit raised (`--surface-depth`, `--raised-compact`) with `1px` edges.
 - **Tactile flat controls, not gradient pills** (`design.css:116-175`, `black-glass.css:6-9`): Primary CTAs use solid `--accent` with a darker `1px` edge and tight inner bevel; active press translates `1px` down (`120ms`) instead of bouncy `scale(0.94)` over `450ms`.
 - **Concentric corner scale** (`design.css:44-51`, `shell.css:404-413`, `design-language.md:9`): Outer shells use `20px` (`--r-lg`), nested cards `14px` (`--r-md`), fields and compact controls `10px` (`--r-sm`), inner items `6px` (`--r-xs`). Reserve `999px` pills for compact toolbars, switches, and segmented tracks.
 - **One circular icon-button pattern** (`conversation/CircleButton.tsx`, `chat.css:77-144`, `shell.css:209-246`): Every icon-only control shares explicit sizes (`40px` desktop / `44px` touch, `34px` compact), `1px` border, centered `18–20px` icon, and `outline-offset: 2–3px` focus ring.
-- **Material honesty & shallow nesting** (`black-glass-workspaces/SKILL.md:23-26`, `design-language.md:7`, `settings/settings.css:43-54`): Use backdrop blur only where content scrolls behind chrome (Reader bars, Sheets, Menus). Use solid layered surfaces for opaque screens (RSVP dock, Settings cards). Replace separate pastel icon-badge cards with `1px` hairline dividers.
-- **Unslop copy & restraint** (`.claude/skills/unslop/SKILL.md`, `design-language.md:11,17`): Sentence-case labels, tabular numerals (`font-variant-numeric: tabular-nums`) on telemetry, no marketing greetings, no decorative radial blobs, no `sparkles` icons.
+- **Material honesty & shallow nesting** (`design-language.md:7`, `settings/settings.css:43-54`): Use backdrop blur only where content scrolls behind chrome (Reader bars, Sheets, Menus). Use solid layered surfaces for opaque screens (RSVP dock, Settings cards). Replace separate pastel icon-badge cards with `1px` hairline dividers.
+- **Plain copy & restraint** (`design-language.md:11,17`): Sentence-case labels, tabular numerals (`font-variant-numeric: tabular-nums`) on telemetry, no marketing greetings, no decorative radial blobs, no `sparkles` icons.
 
 ---
 
