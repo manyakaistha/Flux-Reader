@@ -333,7 +333,7 @@ async function pushSessionsSince(st: SyncState, since: number) {
     await api('POST', '/api/sessions', { sessions: mine.slice(i, i + 500) }, { timeoutMs: 30_000 });
   }
   if (mine.length) {
-    st.sessionWatermark = Math.max(st.sessionWatermark, ...mine.map((s) => s.startedAt));
+    st.sessionWatermark = mine.reduce((m, s) => Math.max(m, s.startedAt), st.sessionWatermark);
     await saveState(st);
   }
 }
@@ -413,7 +413,7 @@ async function fullSync() {
       await local.addSession(s, { silent: true });
       changed.sessions = true;
     }
-    if (mine.length) st.sessionWatermark = Math.max(st.sessionWatermark, ...mine.map((s) => s.startedAt));
+    if (mine.length) st.sessionWatermark = mine.reduce((m, s) => Math.max(m, s.startedAt), st.sessionWatermark);
     await saveState(st);
 
     // 4. settings: last write wins.
