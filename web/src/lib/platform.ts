@@ -8,17 +8,39 @@ import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { App } from '@capacitor/app';
 
 // ---- Old-WebView polyfills ---------------------------------------------------------------------
-// Android System WebView auto-updates via Play, but stale devices/emulators (Chromium < 128) lack
-// Promise.try, which pdf.js 6 calls at runtime -> PDF import hangs at 0%. Defensive polyfill (main
-// thread only; pdf.js then falls back to its in-thread "fake worker"). Better long-term: ship
-// pdfjs-dist's /legacy build for the native shell.
-if (typeof (Promise as { try?: unknown }).try !== 'function') {
-  Object.defineProperty(Promise, 'try', {
-    configurable: true,
-    writable: true,
-    value: function <T>(fn: (...a: unknown[]) => T | PromiseLike<T>, ...args: unknown[]): Promise<T> {
-      return new Promise<T>((resolve) => resolve(fn(...args)));
-    },
+// Android System WebView auto-updates via Play, but stale devices/emulators (e.g. Chromium 124) lack
+// APIs that pdf.js 6 calls at runtime (Promise.try 128+, Uint8Array.toHex/toBase64 140+,
+// Map.getOrInsert*): PDF import then hangs or fails. Defensive polyfills, main thread only (pdf.js
+// falls back to its in-thread "fake worker"). Better long-term: ship pdfjs-dist's /legacy build.
+function polyfill(target: object, name: string, value: unknown): void {
+  if (typeof (target as Record<string, unknown>)[name] !== 'function') {
+    Object.defineProperty(target, name, { configurable: true, writable: true, value });
+  }
+}
+polyfill(Promise, 'try', function <T>(fn: (...a: unknown[]) => T | PromiseLike<T>, ...args: unknown[]) {
+  return new Promise<T>((resolve) => resolve(fn(...args)));
+});
+const u8 = Uint8Array.prototype as unknown as Record<string, unknown>;
+polyfill(u8, 'toHex', function (this: Uint8Array) {
+  let out = '';
+  for (const b of this) out += b.toString(16).padStart(2, '0');
+  return out;
+});
+polyfill(u8, 'toBase64', function (this: Uint8Array) {
+  let bin = '';
+  for (let i = 0; i < this.length; i += 0x8000) bin += String.fromCharCode(...this.subarray(i, i + 0x8000));
+  return btoa(bin);
+});
+polyfill(Uint8Array, 'fromHex', (hex: string) => Uint8Array.from(hex.match(/../g) ?? [], (h) => parseInt(h, 16)));
+polyfill(Uint8Array, 'fromBase64', (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+for (const C of [Map, WeakMap] as unknown as { prototype: Record<string, unknown> }[]) {
+  polyfill(C.prototype, 'getOrInsert', function (this: Map<unknown, unknown>, k: unknown, v: unknown) {
+    if (!this.has(k)) this.set(k, v);
+    return this.get(k);
+  });
+  polyfill(C.prototype, 'getOrInsertComputed', function (this: Map<unknown, unknown>, k: unknown, f: (k: unknown) => unknown) {
+    if (!this.has(k)) this.set(k, f(k));
+    return this.get(k);
   });
 }
 
