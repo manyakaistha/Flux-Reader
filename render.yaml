@@ -1,0 +1,26 @@
+# Render Blueprint. NOTE: persistent disks require a PAID instance type (starter or above); on the free
+# plan the filesystem is ephemeral and every deploy/restart wipes accounts and files. A disk also
+# disables zero-downtime deploys and limits the service to ONE instance (no horizontal scaling).
+services:
+  - type: web
+    name: flux-reader
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: false
+    disk:
+      name: flux-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: TRUST_PROXY # Render terminates TLS; rate limiting uses the proxy-reported client IP
+        value: "1"
+      - key: MAX_UPLOAD_MB
+        value: "200"
+      - key: USER_QUOTA_MB
+        value: "1024"
+      - key: ALLOW_SIGNUP
+        value: "true"

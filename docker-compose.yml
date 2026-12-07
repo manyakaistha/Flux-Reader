@@ -1,0 +1,19 @@
+# docker compose up --build   ->   http://localhost:8080
+services:
+  flux:
+    build: .
+    image: flux-reader:latest
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      DATA_DIR: /data
+      # MAX_UPLOAD_MB: "200"      # per-file upload cap
+      # USER_QUOTA_MB: "2048"     # per-user storage quota
+      # ALLOW_SIGNUP: "true"      # set "false" once your accounts exist
+      # TRUST_PROXY: "1"          # set behind a reverse proxy you control (uses X-Forwarded-For for rate limits)
+    volumes:
+      - fluxdata:/data
+    restart: unless-stopped
+volumes:
+  fluxdata:
