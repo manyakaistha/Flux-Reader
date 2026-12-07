@@ -85,7 +85,7 @@ export function RsvpScreen({
     >
       <header className="rsvp-top">
         <button
-          className="icon-btn glass"
+          className="icon-btn sm"
           data-testid="rsvp-close"
           aria-label="Return to page view"
           onClick={() => {
@@ -93,7 +93,7 @@ export function RsvpScreen({
             onClose();
           }}
         >
-          <Icon name="back" size={22} />
+          <Icon name="back" size={18} />
         </button>
 
         <div className="rsvp-heading">
@@ -102,7 +102,7 @@ export function RsvpScreen({
         </div>
 
         <button
-          className="icon-btn glass"
+          className="icon-btn sm"
           aria-label="Reading settings"
           data-testid="rsvp-settings"
           onClick={() => {
@@ -110,7 +110,7 @@ export function RsvpScreen({
             openSettings(true);
           }}
         >
-          <Icon name="type" size={20} />
+          <Icon name="type" size={18} />
         </button>
       </header>
 
@@ -144,7 +144,6 @@ export function RsvpScreen({
         <div className="rsvp-reticle" aria-hidden="true">
           <span className="rsvp-rail rsvp-rail-top" />
           <span className="rsvp-tick rsvp-tick-top" />
-          <span className="rsvp-glow" />
           <span className="rsvp-tick rsvp-tick-bottom" />
           <span className="rsvp-rail rsvp-rail-bottom" />
         </div>
@@ -215,10 +214,10 @@ export function RsvpScreen({
           </div>
         </div>
 
-        <div className="rsvp-dock glass glass-strong">
+        <div className="rsvp-dock">
           <div className="rsvp-transport">
             <button
-              className="icon-btn"
+              className="icon-btn ghost"
               data-testid="rsvp-prev"
               aria-label="Previous sentence"
               onClick={() => {
@@ -226,7 +225,7 @@ export function RsvpScreen({
                 player.sentenceBack();
               }}
             >
-              <Icon name="prevSentence" size={22} />
+              <Icon name="prevSentence" size={20} />
             </button>
 
             <button
@@ -238,11 +237,11 @@ export function RsvpScreen({
                 player.toggle();
               }}
             >
-              <Icon name={snap.playing ? 'pause' : 'play'} size={22} />
+              <Icon name={snap.playing ? 'pause' : 'play'} size={20} />
             </button>
 
             <button
-              className="icon-btn"
+              className="icon-btn ghost"
               data-testid="rsvp-next"
               aria-label="Next sentence"
               onClick={() => {
@@ -250,14 +249,14 @@ export function RsvpScreen({
                 player.sentenceForward();
               }}
             >
-              <Icon name="nextSentence" size={22} />
+              <Icon name="nextSentence" size={20} />
             </button>
           </div>
 
           <div className="rsvp-speed-row">
             <div className="wpm-stepper">
               <button
-                className="icon-btn sm"
+                className="icon-btn sm ghost"
                 aria-label="Decrease WPM"
                 data-testid="wpm-down"
                 onClick={() => {
@@ -272,7 +271,7 @@ export function RsvpScreen({
                 <small>wpm</small>
               </span>
               <button
-                className="icon-btn sm"
+                className="icon-btn sm ghost"
                 aria-label="Increase WPM"
                 data-testid="wpm-up"
                 onClick={() => {
@@ -297,13 +296,13 @@ export function RsvpScreen({
             </div>
 
             <button
-              className={`smart-pill pressable ${snap.smartPacing ? 'on' : ''}`}
+              className={`chip smart-pill ${snap.smartPacing ? 'on' : ''}`}
               aria-pressed={snap.smartPacing}
               data-testid="rsvp-smart"
               onClick={toggleSmart}
               title="Smart pacing slows slightly for punctuation & long words"
             >
-              <Icon name="sparkles" size={15} />
+              <Icon name="sliders" size={14} />
               <span>Smart</span>
             </button>
           </div>
