@@ -85,7 +85,7 @@ export function DocCard({
         </span>
       </button>
       <button
-        className="doc-more icon-btn sm glass"
+        className="doc-more icon-btn sm"
         aria-label={`More actions for ${doc.title}`}
         data-testid="doc-more"
         onClick={(e) => {
@@ -93,7 +93,7 @@ export function DocCard({
           onMenu(r.right, r.bottom);
         }}
       >
-        <Icon name="more" size={18} stroke={3} />
+        <Icon name="more" size={16} stroke={2.4} />
       </button>
     </div>
   );
