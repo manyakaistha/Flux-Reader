@@ -19,6 +19,14 @@ Get the Android APK from the [latest release](https://github.com/manyakaistha/Fl
 > longer available. Uninstall the old app first, then install v2. Your old on-device library does not
 > carry over.
 
+## Screenshots
+
+| Library | Flux mode | Back in the page, word selected |
+|---|---|---|
+| <img src="web/e2e/screenshots/android/02-library.png" width="240"> | <img src="web/e2e/screenshots/android/04-rsvp.png" width="240"> | <img src="web/e2e/screenshots/android/05-epub-highlighted.png" width="240"> |
+
+<img src="web/e2e/screenshots/desktop-library.png" width="760">
+
 ## Features
 
 - **Reliable imports**: the format is detected from the file's bytes, not its name or MIME type. EPUBs

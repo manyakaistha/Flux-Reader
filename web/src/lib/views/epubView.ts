@@ -46,7 +46,7 @@ export async function createEpubView(opts: DocViewOptions): Promise<DocViewHandl
       'html, body': { background: `${t.bg} !important`, color: `${t.fg} !important` },
       body: { 'font-family': "'Literata Variable', 'Iowan Old Style', Georgia, serif !important", 'line-height': '1.66 !important', padding: '0 6px !important', 'font-size': '1.06em' },
       'p, li, blockquote, div': { color: `${t.fg} !important` },
-      'a[href]': { color: `${t.link} !important` },
+      'a[href], a[href]:link, a[href]:visited, a[href] *': { color: `${t.link} !important`, background: 'transparent !important', 'background-color': 'transparent !important' },
       'a:not([href])': { color: 'inherit !important', 'text-decoration': 'none !important' },
       '::selection': { background: `${t.mark} !important`, color: 'inherit' },
       'h1, h2, h3, h4': { color: `${t.fg} !important`, 'font-weight': '600' },
